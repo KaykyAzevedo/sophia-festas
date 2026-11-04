@@ -63,7 +63,10 @@
           <h2 id="greet">Olá, equipe</h2>
           <p id="today-label"></p>
         </div>
-        <button class="btn btn-primary" data-new>+ Nova reserva</button>
+        <div class="top-actions">
+          <button class="btn btn-ghost" id="export-open" type="button">Exportar disponibilidade para o site</button>
+          <button class="btn btn-primary" data-new>+ Nova reserva</button>
+        </div>
       </div>
 
       <div class="stats">
@@ -173,6 +176,21 @@
           <button type="submit" class="btn btn-primary">Salvar reserva</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE EXPORTAÇÃO -->
+  <div class="modal-bg" id="export-modal">
+    <div class="modal metal-frame" role="dialog" aria-modal="true" aria-labelledby="x-title">
+      <h3 id="x-title">Disponibilidade para o site</h3>
+      <p class="sub" id="x-sub"></p>
+      <textarea id="x-text" class="export-text" readonly rows="8" aria-label="Conteúdo de js/disponibilidade.js"></textarea>
+      <p class="sub" style="margin:.8rem 0 0">Como publicar: copie (ou baixe) este conteúdo, cole no arquivo <b>js/disponibilidade.js</b> do site, substituindo tudo, e publique de novo.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="x-close">Fechar</button>
+        <button type="button" class="btn btn-ghost" id="x-download">Baixar disponibilidade.js</button>
+        <button type="button" class="btn btn-primary" id="x-copy">Copiar</button>
+      </div>
     </div>
   </div>
 

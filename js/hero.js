@@ -19,11 +19,15 @@
   /* ---------- dados do config (fonte única) ---------- */
   const CFG = {
     BASE_PRICE: () => S.BASE_PRICE,
+    PISCINA_M2: () => S.PISCINA_M2,
+    AREA_LAZER_M2: () => S.AREA_LAZER_M2,
     HOURS: () => S.HOURS_INCLUDED,
     INCLUDED: () => (S.INCLUDED || []).length,
     EXTRA_PCT: () => Math.round((S.EXTRA_HOUR_PCT || 0) * 100),
     CLEANING: () => S.CLEANING_FEE,
   };
+  // destaques que só aparecem quando o valor existe no config (ex.: área de lazer em m²)
+  $$("[data-needs]").forEach((el) => { if (Number(S[el.dataset.needs]) > 0) el.hidden = false; });
   $$("[data-cfg]").forEach((el) => { const v = CFG[el.dataset.cfg] && CFG[el.dataset.cfg](); if (v != null) el.dataset.to = v; if (v != null) el.textContent = fmtNum(v); });
   function fmtNum(v) { return Math.round(v).toLocaleString("pt-BR"); }
   $$("[data-wa]").forEach((a) => {

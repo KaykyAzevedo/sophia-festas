@@ -230,3 +230,15 @@ a.es-stat:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(106,16
 .es-stat.solo b { font-size: 3.6rem; }
 .es-stat.solo > span:not([data-count]) { margin-top: .5rem; }
 .es-stat.solo small { margin-top: .6rem; color: var(--blue-soft); font-size: .8rem; letter-spacing: .04em; }
+
+/* ---------- Destaque da piscina (85 m²) na galeria ---------- */
+.es-stat[hidden] { display: none; }
+.es-stats .es-stat { flex: 1 1 150px; }
+.pool-hl { display: flex; align-items: center; justify-content: center; gap: clamp(1.2rem, 4vw, 3rem); flex-wrap: wrap; max-width: 880px; margin: 2.4rem auto 0; padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.2rem, 4vw, 3rem); text-align: left; }
+.ph-num { font-family: var(--font-serif); font-weight: 500; line-height: .9; font-size: clamp(4.4rem, 12vw, 7.6rem); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.ph-num i { font-style: normal; font-size: .42em; margin-left: .12em; }
+.ph-tx { flex: 1 1 260px; max-width: 420px; }
+.ph-seal { display: inline-block; padding: .55rem 1.1rem; border-radius: 999px; font-family: var(--font-display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, rgba(47,123,255,.4), rgba(47,123,255,.12)); box-shadow: 0 0 0 1px rgba(185,214,255,.45) inset, 0 0 26px -8px var(--blue-glow); }
+.ph-tx p { margin-top: .9rem; color: var(--muted); font-size: .98rem; }
+.pool-hl + .gallery { margin-top: 1.6rem; }
+@media (max-width: 600px) { .pool-hl { text-align: center; justify-content: center; } .ph-tx { flex-basis: 100%; } }

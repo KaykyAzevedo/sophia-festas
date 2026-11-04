@@ -1,5 +1,5 @@
 /* =========================================================
-   Sophia Festas — configuração central (locação da casa por diária)
+   Sophia Festas — configuração central (aluguel da casa, 8 horas de uso)
    Compartilhado entre a landing e a agenda. Sem back end.
    ========================================================= */
 (function () {
@@ -20,6 +20,9 @@
   const S = {
     WHATSAPP: "5521998172874", // +55 21 99817-2874 (DDI+DDD+número, só dígitos)
     ADDRESS: "Estrada do Mendanha, 6271",
+
+    PISCINA_M2: 85,         // piscina: "a maior piscina da região"
+    AREA_LAZER_M2: null,    // área de lazer em m² — AINDA NÃO INFORMADA. Preencha o número (ex.: 300) e o destaque aparece sozinho no site.
 
     BASE_PRICE: 950,        // diária "a partir de" (valor único; sem faixas por dia da semana)
     HOURS_INCLUDED: 8,
@@ -77,7 +80,6 @@
     OPTIONALS: [
       { id: "telao", label: "Telão", price: null },
       { id: "rede-futevolei", label: "Rede de futevôlei", price: null },
-      { id: "piscina-aquecida", label: "Piscina aquecida", price: null },
     ],
 
     EVENT_TYPES: [
@@ -87,8 +89,8 @@
     ],
 
     INCLUDED: [
-      "Monitoramento por câmeras", "Piscina grande", "Área para decoração de festa", "Churrasqueira",
-      "Totó (pebolim)", "Sinuca", "Frigobar", "Geladeira", "Televisão", "Wi-Fi", "Sistema de som JBL",
+      "Monitoramento por câmeras", "Piscina de 85 m², a maior da região", "Área para decoração de festa", "Churrasqueira",
+      "Totó (pebolim)", "Sinuca", "Freezer", "Geladeira", "Televisão", "Wi-Fi", "Sistema de som",
       "10 jogos de mesa com 4 cadeiras cada", "Fogão industrial de 6 bocas", "2 banheiros (feminino e masculino)",
     ],
 

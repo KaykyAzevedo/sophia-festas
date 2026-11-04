@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sophia Festas — Casa para alugar por diária</title>
+  <title>Sophia Festas — Um lugar especial para momentos inesquecíveis</title>
   <link rel="icon" href="data:,">
-  <meta name="description" content="Sophia Festas — aluguel de casa por diária para festas, churrascos e confraternizações. Piscina, churrasqueira, som JBL e estrutura completa. Só o espaço, você faz a festa.">
+  <meta name="description" content="Sophia Festas — um lugar especial para momentos inesquecíveis. Aluguel de casa para festas, churrascos e confraternizações, com 8 horas de uso. A maior piscina da região (85 m²), churrasqueira, sistema de som e estrutura completa. Só o espaço, você faz a festa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/calendario.css">
 </head>
 <body>
   <div class="sky"></div>
@@ -24,13 +25,14 @@
     <a href="#inicio" class="nav-logo" data-logo="mark" aria-label="Início"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#galeria">Fotos</a></li>
       <li><a href="#essencia">A casa</a></li>
-      <li><a href="#diarias">Diárias</a></li>
       <li><a href="#incluso">Incluso</a></li>
-      <li><a href="#opcionais">Opcionais</a></li>
       <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#agenda-publica">Datas</a></li>
+      <li><a href="#diarias">Valores</a></li>
+      <li><a href="#opcionais">Opcionais</a></li>
       <li><a href="#regras">Regras</a></li>
-      <li><a href="#galeria">Galeria</a></li>
       <li><a href="#contato">Orçamento</a></li>
       <li><a href="agenda.html" class="staff-link">Área da equipe</a></li>
     </ul>
@@ -49,27 +51,49 @@
     <div class="depth-slot" data-depth="a"></div>
     <div class="hx-vig"></div>
     <div class="hero-inner">
-      <p class="eyebrow" data-rv style="--d:1500ms">Casa para alugar por diária</p>
       <div data-logo="big"></div>
-      <p class="hx-tag" data-split style="--d:1700ms">A casa é sua por um dia inteiro. Você traz a festa, nós cedemos o espaço.</p>
+      <p class="hx-tag" data-split style="--d:1700ms">Um lugar especial para momentos inesquecíveis.</p>
       <div class="hx-actions">
         <a href="#contato" class="btn btn-primary" data-rv style="--d:2100ms">Simular orçamento</a>
-        <a href="#diarias" class="btn btn-ghost" data-rv style="--d:2250ms">Ver diárias</a>
+        <a href="#agenda-publica" class="btn btn-ghost" data-rv style="--d:2250ms">Ver datas disponíveis</a>
       </div>
     </div>
     <div class="seal hx-seal" data-rv style="--d:2300ms">
-      <span class="seal-bg"></span><svg class="seal-ring" viewBox="0 0 148 148" aria-hidden="true"><defs><path id="seal-path" d="M74,74 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#seal-path" startOffset="0" textLength="385" lengthAdjust="spacing">✦ SOPHIA FESTAS ✦ CASA POR DIÁRIA ✦ </textPath></text></svg>
-      <div class="seal-in"><small>a partir de</small><b><i>R$</i><span data-count data-cfg="BASE_PRICE">950</span></b><small>por diária</small></div>
-    </div>
+      <span class="seal-bg"></span><svg class="seal-ring" viewBox="0 0 148 148" aria-hidden="true"><defs><path id="seal-path" d="M74,74 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#seal-path" startOffset="0" textLength="385" lengthAdjust="spacing">✦ SOPHIA FESTAS ✦ A MAIOR PISCINA DA REGIÃO ✦ </textPath></text></svg>
+      <div class="seal-in"><small>a maior piscina</small><b><span data-count data-cfg="PISCINA_M2">85</span><i>m²</i></b><small>da região</small></div>
     </div>
     <div class="hx-ticks" aria-hidden="true"><i data-tick></i><i data-tick></i><i data-tick></i><i data-tick></i><i data-tick></i></div>
     <ul class="hx-strip">
-      <li data-rv style="--d:2400ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0"/></svg><span><b>Piscina grande</b><em>área externa</em></span></li>
+      <li data-rv style="--d:2400ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0"/></svg><span><b>Piscina de 85 m²</b><em>a maior da região</em></span></li>
       <li data-rv style="--d:2520ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><span><b>Churrasqueira</b><em>com cozinha</em></span></li>
-      <li data-rv style="--d:2640ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b><span data-count data-cfg="HOURS">8</span> horas de diária</b><em>incluídas</em></span></li>
+      <li data-rv style="--d:2640ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b><span data-count data-cfg="HOURS">8</span> horas de uso</b><em>no aluguel</em></span></li>
     </ul>
-    <a class="scroll-ind" href="#essencia" aria-label="Rolar para baixo" data-rv style="--d:2900ms"></a>
+    <a class="scroll-ind" href="#galeria" aria-label="Rolar para baixo" data-rv style="--d:2900ms"></a>
   </header>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="container center">
+      <p class="eyebrow reveal">Galeria</p>
+      <h2 class="section-title reveal">Conheça o <em>espaço</em></h2>
+      <p class="lead reveal">Toque em uma foto para ampliar.</p>
+      <div class="pool-hl metal-frame reveal">
+        <p class="ph-num metal-blue-text" aria-label="85 metros quadrados"><span data-count data-cfg="PISCINA_M2">85</span><i>m²</i></p>
+        <div class="ph-tx"><span class="ph-seal">A maior piscina da região</span><p>Muito espaço para a turma toda aproveitar o dia dentro e fora d’água.</p></div>
+      </div>
+      <div class="gallery reveal" id="gallery">
+        <button type="button" class="g first s-lg" data-lightbox aria-label="Ampliar foto: Área externa e piscina"><picture><source type="image/webp" srcset="img/area-externa-piscina-800.webp 800w, img/area-externa-piscina-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/area-externa-piscina.jpg" alt="Área externa de piso com piscina cercada, varanda e terraço superior" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Piscina de 85 m² · área externa</span></button>
+        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Piscina à noite"><picture><source type="image/webp" srcset="img/piscina-telao-800.webp 800w, img/piscina-telao-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/piscina-telao.jpg" alt="Piscina à noite com telão na parede ao fundo" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Piscina à noite</span></button>
+        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Fachada"><picture><source type="image/webp" srcset="img/fachada-800.webp 800w, img/fachada-1448.webp 1448w" sizes="(max-width: 960px) 100vw, 380px"><img src="img/fachada.jpg" alt="Fachada ao entardecer, com muro azul e letreiro, palmeiras e arco de flores no portão" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Fachada</span></button>
+        <button type="button" class="g s-tall" data-lightbox aria-label="Ampliar foto: Área coberta com mesas"><picture><source type="image/webp" srcset="img/salao-mesas-800.webp 800w, img/salao-mesas-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/salao-mesas.jpg" alt="Área coberta com mesas de toalha preta e cadeiras pretas, balcão ao fundo" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área coberta com mesas</span></button>
+        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Churrasqueira e cozinha"><picture><source type="image/webp" srcset="img/churrasqueira-cozinha-800.webp 800w, img/churrasqueira-cozinha-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/churrasqueira-cozinha.jpg" alt="Balcão de granito com churrasqueira de tijolos e fogão industrial" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Churrasqueira e cozinha</span></button>
+        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Área para decoração"><picture><source type="image/webp" srcset="img/salao-decoracao-800.webp 800w, img/salao-decoracao-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/salao-decoracao.jpg" alt="Área interna ampla para decoração, com painel de aniversário montado" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área para decoração</span></button>
+        <button type="button" class="g s-wide" data-lightbox aria-label="Ampliar foto: Área de jogos"><picture><source type="image/webp" srcset="img/area-jogos-800.webp 800w, img/area-jogos-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/area-jogos.jpg" alt="Área de jogos coberta, com sinuca e totó" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área de jogos</span></button>
+        <button type="button" class="g s-tall" data-lightbox aria-label="Ampliar foto: Recuo para carros"><picture><source type="image/webp" srcset="img/recuo-estacionamento-800.webp 800w, img/recuo-estacionamento-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/recuo-estacionamento.jpg" alt="Vista lateral do recuo com carros estacionados e o muro azul com o letreiro" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Recuo para carros</span></button>
+        <button type="button" class="g s-wide" data-lightbox aria-label="Ampliar foto: Fachada com carros no recuo"><picture><source type="image/webp" srcset="img/fachada-recuo-carros-800.webp 800w, img/fachada-recuo-carros-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/fachada-recuo-carros.jpg" alt="Fachada com carros estacionados no recuo em frente ao local" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Fachada com carros no recuo</span></button>
+      </div>
+    </div>
+  </section>
 
   <!-- ESSÊNCIA -->
   <section id="essencia">
@@ -82,11 +106,52 @@
       <div class="es-text reveal">
         <p class="eyebrow st" style="--i:0">A casa</p>
         <h2 class="section-title st" style="--i:1">Um espaço só seu, <em>do jeito que você imaginou</em></h2>
-        <p class="lead st" style="--i:2;margin:0">A Sophia Festas é uma casa de lazer alugada por diária — apenas o espaço, sem serviço de festa. Você escolhe a data, organiza o seu evento com quem quiser e aproveita toda a estrutura à disposição, em um ambiente reservado para o seu grupo.</p>
+        <p class="lead st" style="--i:2;margin:0">A Sophia Festas é uma casa de lazer para aluguel — apenas o espaço, sem serviço de festa. Você escolhe a data, usa a casa por <span data-cfg="HOURS">8</span> horas, organiza o seu evento com quem quiser e aproveita toda a estrutura à disposição, em um ambiente reservado para o seu grupo.</p>
         <div class="es-stats st" style="--i:3">
-          <a class="es-stat solo" href="#incluso"><b><span data-count data-cfg="INCLUDED">14</span></b><span>itens incluídos na diária</span><small>Ver tudo o que faz parte →</small></a>
+          <a class="es-stat" href="#galeria"><b><span data-count data-cfg="PISCINA_M2">85</span><i>m²</i></b><span>de piscina</span><small>A maior da região →</small></a>
+          <a class="es-stat" href="#incluso"><b><span data-count data-cfg="INCLUDED">14</span></b><span>itens incluídos</span><small>Ver tudo o que faz parte →</small></a>
+          <div class="es-stat" data-needs="AREA_LAZER_M2" hidden><b><span data-count data-cfg="AREA_LAZER_M2">0</span><i>m²</i></b><span>de área de lazer</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- O QUE ESTÁ INCLUSO -->
+  <section id="incluso">
+    <div class="container center">
+      <p class="eyebrow reveal">Tudo à disposição</p>
+      <h2 class="section-title reveal">O que está incluso <em>no aluguel</em></h2>
+      <p class="lead reveal">Tudo isto já faz parte do aluguel.</p>
+      <ul class="inc-grid reveal" id="included-list"></ul>
+      <div class="inc-mosaic reveal">
+        <figure class="mo-a"><picture><source type="image/webp" srcset="img/churrasqueira-cozinha-800.webp 800w, img/churrasqueira-cozinha-1448.webp 1448w" sizes="(max-width: 760px) 100vw, 560px"><img src="img/churrasqueira-cozinha.jpg" alt="Balcão de granito com churrasqueira de tijolos e fogão industrial" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Churrasqueira e cozinha</figcaption></figure>
+        <figure class="mo-b"><picture><source type="image/webp" srcset="img/salao-mesas-800.webp 800w, img/salao-mesas-1448.webp 1448w" sizes="(max-width: 760px) 50vw, 340px"><img src="img/salao-mesas.jpg" alt="Área coberta com mesas de toalha preta e cadeiras pretas, balcão ao fundo" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Área coberta com mesas</figcaption></figure>
+        <figure class="mo-c"><picture><source type="image/webp" srcset="img/area-jogos-800.webp 800w, img/area-jogos-1448.webp 1448w" sizes="(max-width: 760px) 50vw, 340px"><img src="img/area-jogos.jpg" alt="Área de jogos coberta, com sinuca e totó" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Área de jogos</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOS DE EVENTO -->
+  <section id="eventos">
+    <div class="container center">
+      <p class="eyebrow reveal">Eventos</p>
+      <h2 class="section-title reveal">Para todo tipo de <em>ocasião</em></h2>
+      <p class="lead reveal">Toque em um card para ver como a estrutura da casa se encaixa e já escolher o tipo de evento no orçamento.</p>
+      <div class="ev-tabs reveal" id="ev-tabs" role="tablist" aria-label="Filtrar por categoria"></div>
+      <div class="ev-grid" id="ev-grid"></div>
+      <div class="ev-cta reveal">
+        <a href="#contato" class="btn btn-primary">Simular orçamento para o meu evento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA PÚBLICA (calendário de disponibilidade) -->
+  <section id="agenda-publica" aria-labelledby="ag-h">
+    <div class="container center">
+      <p class="eyebrow reveal">Datas disponíveis</p>
+      <h2 class="section-title reveal" id="ag-h">Escolha o <em>seu dia</em></h2>
+      <p class="lead reveal">Veja no calendário quais datas estão livres. Toque em um dia disponível para simular o orçamento.</p>
+      <div class="cal-wrap reveal" id="pub-cal" data-calendar></div>
     </div>
   </section>
 
@@ -119,21 +184,6 @@
     </div>
   </section>
 
-  <!-- O QUE ESTÁ INCLUSO -->
-  <section id="incluso">
-    <div class="container center">
-      <p class="eyebrow reveal">Tudo à disposição</p>
-      <h2 class="section-title reveal">O que está incluso <em>na diária</em></h2>
-      <p class="lead reveal">Tudo isto já faz parte da diária.</p>
-      <ul class="inc-grid reveal" id="included-list"></ul>
-      <div class="inc-mosaic reveal">
-        <figure class="mo-a"><picture><source type="image/webp" srcset="img/churrasqueira-cozinha-800.webp 800w, img/churrasqueira-cozinha-1448.webp 1448w" sizes="(max-width: 760px) 100vw, 560px"><img src="img/churrasqueira-cozinha.jpg" alt="Balcão de granito com churrasqueira de tijolos e fogão industrial" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Churrasqueira e cozinha</figcaption></figure>
-        <figure class="mo-b"><picture><source type="image/webp" srcset="img/salao-mesas-800.webp 800w, img/salao-mesas-1448.webp 1448w" sizes="(max-width: 760px) 50vw, 340px"><img src="img/salao-mesas.jpg" alt="Área coberta com mesas de toalha preta e cadeiras pretas, balcão ao fundo" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Área coberta com mesas</figcaption></figure>
-        <figure class="mo-c"><picture><source type="image/webp" srcset="img/area-jogos-800.webp 800w, img/area-jogos-1448.webp 1448w" sizes="(max-width: 760px) 50vw, 340px"><img src="img/area-jogos.jpg" alt="Área de jogos coberta, com sinuca e totó" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Área de jogos</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
   <!-- OPCIONAIS -->
   <section id="opcionais">
     <div class="container center">
@@ -141,20 +191,6 @@
       <h2 class="section-title reveal">Quer ir <em>além</em>?</h2>
       <p class="lead reveal">Itens extras, todos com valor sob consulta.</p>
       <div class="opt-grid reveal" id="optionals-list"></div>
-    </div>
-  </section>
-
-  <!-- TIPOS DE EVENTO -->
-  <section id="eventos">
-    <div class="container center">
-      <p class="eyebrow reveal">Eventos</p>
-      <h2 class="section-title reveal">Para todo tipo de <em>ocasião</em></h2>
-      <p class="lead reveal">Toque em um card para ver como a estrutura da casa se encaixa e já escolher o tipo de evento no orçamento.</p>
-      <div class="ev-tabs reveal" id="ev-tabs" role="tablist" aria-label="Filtrar por categoria"></div>
-      <div class="ev-grid" id="ev-grid"></div>
-      <div class="ev-cta reveal">
-        <a href="#contato" class="btn btn-primary">Simular orçamento para o meu evento</a>
-      </div>
     </div>
   </section>
 
@@ -166,26 +202,6 @@
       <ol class="rules-grid reveal" id="rules-list"></ol>
       <figure class="rules-photo reveal"><picture><source type="image/webp" srcset="img/recuo-estacionamento-800.webp 800w, img/recuo-estacionamento-1448.webp 1448w" sizes="(max-width: 760px) 100vw, 800px"><img src="img/recuo-estacionamento.jpg" alt="Recuo em frente ao local, com carros estacionados ao lado do muro azul com o letreiro" width="1448" height="1086" loading="lazy" decoding="async"></picture><figcaption>Os carros ficam no recuo em frente ao local</figcaption></figure>
       <p class="lead reveal rules-link">Veja o <a class="inline-link" href="contrato.html">termo de locação completo</a> e assine online.</p>
-    </div>
-  </section>
-
-  <!-- GALERIA -->
-  <section id="galeria">
-    <div class="container center">
-      <p class="eyebrow reveal">Galeria</p>
-      <h2 class="section-title reveal">Conheça o <em>espaço</em></h2>
-      <p class="lead reveal">Toque em uma foto para ampliar.</p>
-      <div class="gallery reveal" id="gallery">
-        <button type="button" class="g first s-lg" data-lightbox aria-label="Ampliar foto: Fachada"><picture><source type="image/webp" srcset="img/fachada-800.webp 800w, img/fachada-1448.webp 1448w" sizes="(max-width: 960px) 100vw, 380px"><img src="img/fachada.jpg" alt="Fachada ao entardecer, com muro azul e letreiro, palmeiras e arco de flores no portão" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Fachada</span></button>
-        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Área externa e piscina"><picture><source type="image/webp" srcset="img/area-externa-piscina-800.webp 800w, img/area-externa-piscina-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/area-externa-piscina.jpg" alt="Área externa de piso com piscina cercada, varanda e terraço superior" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área externa e piscina</span></button>
-        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Piscina à noite"><picture><source type="image/webp" srcset="img/piscina-telao-800.webp 800w, img/piscina-telao-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/piscina-telao.jpg" alt="Piscina à noite com telão na parede ao fundo" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Piscina à noite</span></button>
-        <button type="button" class="g s-tall" data-lightbox aria-label="Ampliar foto: Área coberta com mesas"><picture><source type="image/webp" srcset="img/salao-mesas-800.webp 800w, img/salao-mesas-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/salao-mesas.jpg" alt="Área coberta com mesas de toalha preta e cadeiras pretas, balcão ao fundo" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área coberta com mesas</span></button>
-        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Churrasqueira e cozinha"><picture><source type="image/webp" srcset="img/churrasqueira-cozinha-800.webp 800w, img/churrasqueira-cozinha-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/churrasqueira-cozinha.jpg" alt="Balcão de granito com churrasqueira de tijolos e fogão industrial" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Churrasqueira e cozinha</span></button>
-        <button type="button" class="g" data-lightbox aria-label="Ampliar foto: Área para decoração"><picture><source type="image/webp" srcset="img/salao-decoracao-800.webp 800w, img/salao-decoracao-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/salao-decoracao.jpg" alt="Área interna ampla para decoração, com painel de aniversário montado" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área para decoração</span></button>
-        <button type="button" class="g s-wide" data-lightbox aria-label="Ampliar foto: Área de jogos"><picture><source type="image/webp" srcset="img/area-jogos-800.webp 800w, img/area-jogos-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/area-jogos.jpg" alt="Área de jogos coberta, com sinuca e totó" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Área de jogos</span></button>
-        <button type="button" class="g s-tall" data-lightbox aria-label="Ampliar foto: Recuo para carros"><picture><source type="image/webp" srcset="img/recuo-estacionamento-800.webp 800w, img/recuo-estacionamento-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/recuo-estacionamento.jpg" alt="Vista lateral do recuo com carros estacionados e o muro azul com o letreiro" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Recuo para carros</span></button>
-        <button type="button" class="g s-wide" data-lightbox aria-label="Ampliar foto: Fachada com carros no recuo"><picture><source type="image/webp" srcset="img/fachada-recuo-carros-800.webp 800w, img/fachada-recuo-carros-1448.webp 1448w" sizes="(max-width: 960px) 50vw, 380px"><img src="img/fachada-recuo-carros.jpg" alt="Fachada com carros estacionados no recuo em frente ao local" width="1448" height="1086" loading="lazy" decoding="async"></picture><span class="g-cap">Fachada com carros no recuo</span></button>
-      </div>
     </div>
   </section>
 
@@ -266,11 +282,11 @@
 
   <footer class="site-footer">
     <div class="ft-grid">
-      <div class="ft-brand"><div data-logo="big"></div><p>Casa para alugar por diária.</p></div>
+      <div class="ft-brand"><div data-logo="big"></div><p>Um lugar especial para momentos inesquecíveis.</p></div>
       <nav class="ft-col" aria-label="Navegação do rodapé">
         <h4>Navegue</h4>
-        <a href="#essencia">A casa</a><a href="#diarias">Diárias</a><a href="#incluso">Incluso</a><a href="#opcionais">Opcionais</a>
-        <a href="#eventos">Eventos</a><a href="#regras">Regras</a><a href="#galeria">Galeria</a><a href="#contato">Orçamento</a>
+        <a href="#galeria">Fotos</a><a href="#essencia">A casa</a><a href="#incluso">Incluso</a><a href="#eventos">Eventos</a>
+        <a href="#agenda-publica">Datas</a><a href="#diarias">Valores</a><a href="#opcionais">Opcionais</a><a href="#regras">Regras</a><a href="#contato">Orçamento</a>
       </nav>
       <div class="ft-col">
         <h4>Contato</h4>
@@ -293,11 +309,13 @@
   </a>
 
   <script src="js/config.js"></script>
+  <script src="js/disponibilidade.js"></script>
   <script src="js/brand.js"></script>
   <script src="js/magic.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/eventos.js"></script>
   <script src="js/sections.js"></script>
+  <script src="js/calendario.js"></script>
   <script>
     (function () {
       const S = window.SOPHIA;

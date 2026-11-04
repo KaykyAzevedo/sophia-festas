@@ -22,8 +22,8 @@
   };
   const ITEM_CAT = {
     "Área para decoração de festa": "estrutura", "2 banheiros (feminino e masculino)": "estrutura", "10 jogos de mesa com 4 cadeiras cada": "estrutura",
-    "Piscina grande": "lazer", "Totó (pebolim)": "lazer", "Sinuca": "lazer", "Sistema de som JBL": "lazer",
-    "Churrasqueira": "cozinha", "Fogão industrial de 6 bocas": "cozinha", "Frigobar": "cozinha", "Geladeira": "cozinha",
+    "Piscina de 85 m², a maior da região": "lazer", "Totó (pebolim)": "lazer", "Sinuca": "lazer", "Sistema de som": "lazer",
+    "Churrasqueira": "cozinha", "Fogão industrial de 6 bocas": "cozinha", "Freezer": "cozinha", "Geladeira": "cozinha",
     "Wi-Fi": "conforto", "Televisão": "conforto", "Monitoramento por câmeras": "seguranca",
   };
   const incl = $("included-list");
@@ -39,7 +39,6 @@
   const OPT = {
     "telao": { icon: I('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'), photo: "piscina-telao", big: true, note: "Junto à piscina, para noites de cinema e jogos." },
     "rede-futevolei": { icon: I('<path d="M3 4v16M21 4v16M3 8h18M3 12h18M3 16h18M7 8v8M11 8v8M15 8v8M19 8v8"/>'), photo: null, note: "Para animar a área externa." },
-    "piscina-aquecida": { icon: I('<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v6"/>'), photo: null, note: "Consulte a disponibilidade para o seu dia." },
   };
   const opts = $("optionals-list");
   if (opts && S.OPTIONALS) {

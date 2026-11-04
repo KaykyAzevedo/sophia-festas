@@ -29,15 +29,15 @@
   // [tipo (igual ao config), categoria, ícone, frase, foto (opcional: nome do arquivo em img/), destaque grande]
   const EV = [
     ["Evento familiar", "familia", "familia", "Piscina, churrasqueira e mesas para reunir a família.", "area-externa-piscina", true],
-    ["Dia de futebol com os amigos", "amigos", "futebol", "Televisão, som JBL e frigobar para acompanhar o jogo com a turma.", "area-jogos", true],
+    ["Dia de futebol com os amigos", "amigos", "futebol", "Televisão, sistema de som e freezer para acompanhar o jogo com a turma.", "area-jogos", true],
     ["Confraternização", "amigos", "brinde", "Piscina, churrasqueira e jogos de mesa para a turma toda.", "churrasqueira-cozinha", true],
-    ["Festa comemorativa", "datas", "festa", "Área para decoração, som JBL e churrasqueira à disposição.", "salao-decoracao", true],
-    ["Noite de cinema", "amigos", "cinema", "Telão opcional junto à piscina e som JBL para uma sessão ao ar livre.", null, false],
+    ["Festa comemorativa", "datas", "festa", "Área para decoração, sistema de som e churrasqueira à disposição.", "salao-decoracao", true],
+    ["Noite de cinema", "amigos", "cinema", "Telão opcional junto à piscina e sistema de som para uma sessão ao ar livre.", null, false],
     ["Noivado", "familia", "noivado", "Área para decoração e mesas para receber os convidados do seu jeito.", null, false],
     ["Festa de empresa", "empresa", "empresa", "Churrasqueira, mesas e piscina para um dia diferente com a equipe.", null, false],
     ["Evento escolar", "empresa", "escola", "Área externa, mesas e som para o seu evento.", null, false],
     ["Evento de igreja", "empresa", "igreja", "Espaço reservado para o seu grupo, com mesas e cozinha.", null, false],
-    ["Halloween", "datas", "halloween", "Decore a área do seu jeito e use o som JBL na sua noite temática.", null, false],
+    ["Halloween", "datas", "halloween", "Decore a área do seu jeito e use o sistema de som na sua noite temática.", null, false],
     ["Natal", "datas", "natal", "Mesas, cozinha com fogão industrial e área para decoração.", null, false],
     ["Festa junina", "datas", "junina", "Churrasqueira, cozinha e área para decoração com a sua temática.", null, false],
   ].filter((e) => !S.EVENT_TYPES || S.EVENT_TYPES.indexOf(e[0]) !== -1);
@@ -110,7 +110,7 @@
     if (sel) {
       sel.value = c.dataset.type;
       sel.dispatchEvent(new Event("change", { bubbles: true }));
-      say("Tipo de evento escolhido: " + c.dataset.type);
+      say("Tipo no orçamento: " + c.dataset.type);
     }
   });
   if (touch) document.addEventListener("click", (e) => { if (!e.target.closest(".ev-card")) cards.forEach((x) => x.classList.remove("open")); });

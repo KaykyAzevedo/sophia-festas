@@ -38,6 +38,11 @@ body.app { min-height: 100vh; }
 
 .main { padding: 1.8rem clamp(1rem, 3vw, 2.4rem) 3rem; min-width: 0; }
 .topbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.6rem; }
+.top-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.export-text {
+  width: 100%; box-sizing: border-box; resize: vertical; padding: .8rem 1rem; border-radius: 12px; font: .8rem/1.5 ui-monospace, Consolas, monospace;
+  background: rgba(3,4,9,.6); color: var(--blue-ice); border: 1px solid var(--line);
+}
 .topbar h2 { font-family: var(--font-serif); font-weight: 500; font-size: 2.1rem; line-height: 1.1; }
 .topbar p { color: var(--muted); font-size: .88rem; }
 .mobile-bar { display: none; }

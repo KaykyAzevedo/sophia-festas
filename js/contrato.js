@@ -15,12 +15,12 @@
     "<p><strong>Locadora:</strong> Sophia Festas — razão social, CNPJ/CPF e endereço: " + TBD("dados da locadora") + ".<br>" +
     "<strong>Locatário(a):</strong> a pessoa que assina este termo na seção abaixo, identificada por nome completo, CPF e telefone.</p>" +
     "<h3>2. Objeto</h3>" +
-    "<p>Locação, por diária, de uma casa de lazer localizada em " + esc(S.ADDRESS) + ", exclusivamente como espaço. " +
+    "<p>Aluguel de uma casa de lazer localizada em " + esc(S.ADDRESS) + ", para uso pelo locatário por " + S.HOURS_INCLUDED + " horas, exclusivamente como espaço. " +
     "A locação é somente do espaço e dos itens inclusos listados abaixo.</p>" +
-    "<h3>3. Itens inclusos</h3><p>Fazem parte da diária:</p>" + li(S.INCLUDED) +
+    "<h3>3. Itens inclusos</h3><p>Fazem parte do aluguel:</p>" + li(S.INCLUDED) +
     "<h3>4. Valores</h3>" + li([
       "Diária a partir de " + brl(S.BASE_PRICE) + ".",
-      "Cada diária inclui " + S.HOURS_INCLUDED + " horas de festa.",
+      "O aluguel dá direito ao uso da casa por " + S.HOURS_INCLUDED + " horas.",
       "Hora adicional: " + pct(S.EXTRA_HOUR_PCT) + " do valor da diária, mediante disponibilidade.",
       "Taxa de limpeza: " + brl(S.CLEANING_FEE) + ", cobrada à parte.",
       "Opcionais (" + S.OPTIONALS.map((o) => o.label.toLowerCase()).join(", ") + "): valor sob consulta.",

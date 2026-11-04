@@ -28,7 +28,7 @@ HTML + CSS + JavaScript puro. Fontes Google (Great Vibes, Cinzel, Cormorant Gara
 - 8 horas incluídas; hora adicional = 10% da diária (a confirmar com a dona) (sujeita a disponibilidade)
 - Taxa de limpeza R$ 150,00 à parte
 - Cashback: DESCONTINUADO em 2026-10-27 (decisão do cliente). Removido do site, do termo (contrato.js, cláusulas renumeradas), do config (`CASHBACK_PCT`, `cashbackBase`) e da agenda. Não reintroduzir sem nova decisão
-- Opcionais (telão, rede de futevôlei, piscina aquecida): valor sob consulta, não entram no total
+- Opcionais (telão e rede de futevôlei; piscina aquecida removida em 2026-11-04): valor sob consulta, não entram no total
 
 ## Decisões importantes
 - Estética: fundo preto, azul, detalhes metálicos; efeitos discretos; respeita prefers-reduced-motion.

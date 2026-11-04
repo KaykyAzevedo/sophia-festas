@@ -393,6 +393,40 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
+  /* ---------- exportar disponibilidade (js/disponibilidade.js) ---------- */
+  // só datas (sem dados do cliente): reservas não canceladas de hoje em diante
+  function availabilityText() {
+    const today = iso(new Date());
+    const dates = [...new Set(bookings.filter((b) => b.status !== "Cancelada" && b.date >= today).map((b) => b.date))].sort();
+    return { dates, text: `window.SOPHIA_BOOKED = [${dates.map((d) => `'${d}'`).join(", ")}];\n` };
+  }
+  const exportModal = $("#export-modal");
+  const exportOpen = () => exportModal.classList.contains("on");
+  function closeExport() { exportModal.classList.remove("on"); $("#export-open").focus(); }
+  $("#export-open").addEventListener("click", () => {
+    const { dates, text } = availabilityText();
+    $("#x-text").value = text;
+    $("#x-sub").textContent = `${dates.length} ${dates.length === 1 ? "data" : "datas"} (confirmadas e pré-reservas futuras; canceladas ficam de fora, sem nenhum dado de cliente).`;
+    exportModal.classList.add("on");
+    $("#x-copy").focus();
+  });
+  $("#x-close").addEventListener("click", closeExport);
+  exportModal.addEventListener("click", (e) => { if (e.target.id === "export-modal") closeExport(); });
+  $("#x-copy").addEventListener("click", async () => {
+    const ta = $("#x-text");
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch (e) { ta.select(); try { document.execCommand("copy"); } catch (e2) {} }
+    showToast("Conteúdo copiado ✦");
+  });
+  $("#x-download").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([$("#x-text").value], { type: "text/javascript" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = "disponibilidade.js";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && exportOpen()) closeExport(); });
+
   // casa única: outra reserva ativa no mesmo dia é conflito
   function conflicts() {
     if (!f.date.value || f.status.value === "Cancelada") return [];
