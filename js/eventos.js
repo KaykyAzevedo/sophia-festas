@@ -29,7 +29,7 @@
   // [tipo (igual ao config), categoria, ícone, frase, foto (opcional: nome do arquivo em img/), destaque grande]
   const EV = [
     ["Evento familiar", "familia", "familia", "Piscina, churrasqueira e mesas para reunir a família.", "area-externa-piscina", true],
-    ["Dia de futebol com os amigos", "amigos", "futebol", "Televisão, sistema de som e freezer para acompanhar o jogo com a turma.", "area-jogos", true],
+    ["Dia de futebol com os amigos", "amigos", "futebol", "Sistema de som e freezer para acompanhar o jogo com a turma.", "area-jogos", true],
     ["Confraternização", "amigos", "brinde", "Piscina, churrasqueira e jogos de mesa para a turma toda.", "churrasqueira-cozinha", true],
     ["Festa comemorativa", "datas", "festa", "Área para decoração, sistema de som e churrasqueira à disposição.", "salao-decoracao", true],
     ["Noite de cinema", "amigos", "cinema", "Telão opcional junto à piscina e sistema de som para uma sessão ao ar livre.", null, false],

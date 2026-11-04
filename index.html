@@ -64,7 +64,7 @@
     </div>
     <div class="hx-ticks" aria-hidden="true"><i data-tick></i><i data-tick></i><i data-tick></i><i data-tick></i><i data-tick></i></div>
     <ul class="hx-strip">
-      <li data-rv style="--d:2400ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0"/></svg><span><b>Piscina de 85 m²</b><em>a maior da região</em></span></li>
+      <li data-rv style="--d:2400ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0"/></svg><span><b>Piscina</b><em>área externa</em></span></li>
       <li data-rv style="--d:2520ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg><span><b>Churrasqueira</b><em>com cozinha</em></span></li>
       <li data-rv style="--d:2640ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b><span data-count data-cfg="HOURS">8</span> horas de uso</b><em>no aluguel</em></span></li>
     </ul>
@@ -108,8 +108,7 @@
         <h2 class="section-title st" style="--i:1">Um espaço só seu, <em>do jeito que você imaginou</em></h2>
         <p class="lead st" style="--i:2;margin:0">A Sophia Festas é uma casa de lazer para aluguel — apenas o espaço, sem serviço de festa. Você escolhe a data, usa a casa por <span data-cfg="HOURS">8</span> horas, organiza o seu evento com quem quiser e aproveita toda a estrutura à disposição, em um ambiente reservado para o seu grupo.</p>
         <div class="es-stats st" style="--i:3">
-          <a class="es-stat" href="#galeria"><b><span data-count data-cfg="PISCINA_M2">85</span><i>m²</i></b><span>de piscina</span><small>A maior da região →</small></a>
-          <a class="es-stat" href="#incluso"><b><span data-count data-cfg="INCLUDED">14</span></b><span>itens incluídos</span><small>Ver tudo o que faz parte →</small></a>
+          <a class="es-stat" href="#incluso"><b><span data-count data-cfg="INCLUDED">12</span></b><span>itens incluídos</span><small>Ver tudo o que faz parte →</small></a>
           <div class="es-stat" data-needs="AREA_LAZER_M2" hidden><b><span data-count data-cfg="AREA_LAZER_M2">0</span><i>m²</i></b><span>de área de lazer</span></div>
         </div>
       </div>
@@ -160,25 +159,18 @@
     <div class="container center">
       <p class="eyebrow reveal">Diárias</p>
       <h2 class="section-title reveal">Valores <em>transparentes</em></h2>
-      <p class="lead reveal">Um valor único por diária, sem faixas por dia da semana.</p>
+      <p class="lead reveal">Um valor único por diária.</p>
 
       <div class="price-card metal-frame reveal">
         <span class="pc-glow" aria-hidden="true"></span>
         <span class="pc-sheen" aria-hidden="true"></span>
         <p class="pc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b data-cfg="HOURS">8</b> horas incluídas</span></p>
-        <p class="pc-from">Diária · a partir de</p>
+        <p class="pc-from">Valores a partir de</p>
         <p class="pc-price metal-blue-text" aria-label="R$ 950,00"><i>R$</i><span data-count data-cfg="BASE_PRICE">950</span><small>,00</small></p>
-        <p class="pc-sub">por diária</p>
+        <p class="pc-sub">por diária · valor final confirmado pelo WhatsApp</p>
         <div class="pc-cta">
           <a href="#contato" class="btn btn-primary">Simular orçamento</a>
         </div>
-      </div>
-
-      <div class="dia-block">
-        <p class="eyebrow reveal">Na prática</p>
-        <h3 class="dia-h reveal">Exemplo de como fica <em>o valor</em></h3>
-        <div class="calc reveal" id="dia-calc" role="group" aria-label="Exemplo de cálculo do valor"></div>
-        <p class="dia-note reveal">Exemplo com 1 hora adicional (sujeita à disponibilidade). O valor final é confirmado pelo WhatsApp.</p>
       </div>
 
     </div>
@@ -226,36 +218,41 @@
       </div>
 
       <div class="contact-grid">
-        <aside class="contact-info metal-frame reveal">
-          <div class="info-row">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-            <div><small>Endereço</small><span id="info-addr"></span><a class="ci-link" id="info-map" href="#" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+        <aside class="contact-info reveal" aria-label="Contato e localização">
+          <figure class="ci-map">
+            <picture><source type="image/webp" srcset="img/fachada-800.webp 800w, img/fachada-1448.webp 1448w" sizes="(max-width: 960px) 100vw, 480px"><img src="img/fachada.jpg" alt="Fachada da Sophia Festas, com muro azul, letreiro e arco de flores no portão" width="1448" height="1086" loading="lazy" decoding="async"></picture>
+            <span class="ci-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <figcaption><b>Estrada do Mendanha</b><span>Veja a fachada e chegue sem dúvida</span></figcaption>
+          </figure>
+          <div class="ci-card info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div><small>Endereço</small><span id="info-addr" class="ci-val"></span></div>
+            <a class="btn btn-ghost ci-btn" id="info-map" href="#" target="_blank" rel="noopener">Abrir no Maps</a>
           </div>
-          <div class="info-row">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-            <div><small>WhatsApp</small><a href="#" id="info-wa">(21) 99817-2874</a></div>
-          </div>
-          <div class="info-row">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div><small>Visitas</small>Combine pelo WhatsApp</div>
+          <a class="ci-card ci-wa" id="info-wa" href="#" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg></span>
+            <span class="ci-tx"><small>WhatsApp</small><b id="info-wa-num">(21) 99817-2874</b></span>
+            <span class="ci-go" aria-hidden="true">→</span>
+          </a>
+          <div class="ci-card info-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><small>Visitas</small><span class="ci-val">Combine pelo WhatsApp</span></div>
           </div>
         </aside>
 
         <form class="form metal-frame reveal" id="quote-form" novalidate>
+          <div class="full form-head"><h3>Pedido de orçamento</h3><p>Preencha e envie: respondemos pelo WhatsApp.</p></div>
           <div class="field"><label for="q-name">Seu nome</label><div class="fi"><span class="fi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><input id="q-name" required autocomplete="name" placeholder="Como podemos te chamar?"></div></div>
           <div class="field"><label for="q-phone">WhatsApp</label><div class="fi"><span class="fi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><input id="q-phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div></div>
           <div class="field"><label for="q-date">Data desejada</label><div class="fi"><span class="fi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><input id="q-date" type="date" required></div></div>
           <div class="field"><label for="q-type">Tipo de evento</label><div class="fi"><span class="fi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><select id="q-type"></select></div></div>
           <div class="field"><label for="q-extra">Horas adicionais</label><div class="fi"><span class="fi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><input id="q-extra" type="number" min="0" max="8" step="1" value="0" inputmode="numeric"></div></div>
-          <fieldset class="field full opts">
-            <legend>Opcionais (valor sob consulta)</legend>
-            <div id="q-opts"></div>
-          </fieldset>
+          <p class="field-note"><b><span data-cfg="HOURS">8</span> horas</b> já incluídas. Hora adicional sujeita à disponibilidade.</p>
           <div class="field full"><label for="q-msg">Mensagem</label><textarea id="q-msg" placeholder="Conte um pouco sobre o seu evento..."></textarea></div>
 
           <div class="full estimate" id="q-estimate" aria-live="polite"></div>
 
-          <label class="full check-line"><input type="checkbox" id="q-rules" required> <span>Li e aceito as <a href="#regras">regras da casa</a> e o <a href="contrato.html" target="_blank" rel="noopener">termo de locação</a>.</span></label>
+          <label class="full check-line check-rules"><input type="checkbox" id="q-rules" required> <span>Li e aceito as <a href="#regras">regras da casa</a> e o <a href="contrato.html" target="_blank" rel="noopener">termo de locação</a>.</span></label>
           <p class="full form-error" id="q-error" role="alert" hidden></p>
           <div class="full"><button class="btn btn-primary btn-send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg> Enviar pelo WhatsApp</button></div>
           <p class="full after-send" id="q-after" hidden>Pedido enviado! Já pode <a id="q-sign" href="contrato.html" target="_blank" rel="noopener">assinar o termo de locação</a>.</p>
@@ -310,6 +307,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/disponibilidade.js"></script>
+  <script src="js/supabase-config.js"></script>
   <script src="js/brand.js"></script>
   <script src="js/magic.js"></script>
   <script src="js/hero.js"></script>
@@ -326,16 +324,7 @@
       const waLink = (text) => "https://wa.me/" + S.WHATSAPP + "?text=" + encodeURIComponent(text);
 
       // Listas vindas do config (fonte única)
-      // Diárias: exemplo de valor e itens incluídos (tudo vindo do config)
-      const ex = S.quote({ extraHours: 1 });
-      const calcItem = (label, val, sub) => '<div class="calc-item"><span>' + label + "</span><b>" + brl(val) + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
-      $("dia-calc").innerHTML = calcItem("Diária", ex.rate, "valor base") + '<span class="calc-op" aria-hidden="true">+</span>' +
-        calcItem("1 hora adicional", ex.extra, Math.round(S.EXTRA_HOUR_PCT * 100) + "% da diária") + '<span class="calc-op" aria-hidden="true">+</span>' +
-        calcItem("Taxa de limpeza", ex.cleaning, "à parte") + '<span class="calc-op" aria-hidden="true">=</span>' +
-        '<div class="calc-item total"><span>Total estimado</span><b>' + brl(ex.total) + "</b></div>";
       $("q-type").innerHTML = S.EVENT_TYPES.map((t) => "<option>" + esc(t) + "</option>").join("");
-      $("q-opts").innerHTML = S.OPTIONALS.map((o) =>
-        '<label class="check-line"><input type="checkbox" name="opt" value="' + esc(o.id) + '"> <span>' + esc(o.label) + "</span></label>").join("");
 
       // Endereço
       $("info-addr").textContent = S.ADDRESS;
@@ -343,7 +332,7 @@
       // WhatsApp: balão e contato
       $("wa-float").href = waLink("Olá! Vim pelo site da Sophia Festas e gostaria de saber mais sobre o aluguel da casa.");
       const digits = S.WHATSAPP.replace(/^55/, "");
-      $("info-wa").textContent = "(" + digits.slice(0, 2) + ") " + digits.slice(2, 7) + "-" + digits.slice(7);
+      $("info-wa-num").textContent = "(" + digits.slice(0, 2) + ") " + digits.slice(2, 7) + "-" + digits.slice(7);
       $("info-wa").href = waLink("Olá! Gostaria de informações sobre o aluguel da casa.");
 
       // Estimativa ao vivo
@@ -356,30 +345,34 @@
 
       function data() {
         const extraHours = Math.min(8, Math.max(0, Math.floor(Number($("q-extra").value) || 0)));
-        const optionals = [...form.querySelectorAll('input[name="opt"]:checked')].map((c) => S.OPTIONALS.find((o) => o.id === c.value).label);
-        return { date: dateEl.value, extraHours, optionals };
+        return { date: dateEl.value, extraHours };
       }
       function renderEstimate() {
         const d = data();
         if (!d.date) { $("q-estimate").innerHTML = "<p>Escolha uma data para ver a estimativa.</p>"; return; }
+        if (isBooked(d.date)) { $("q-estimate").innerHTML = '<p class="est-busy">' + BUSY_MSG + "</p>"; return; }
         const q = S.quote(d);
         $("q-estimate").innerHTML =
           '<h4>Estimativa</h4><dl>' +
           "<dt>Diária (" + S.HOURS_INCLUDED + "h)</dt><dd>" + brl(q.rate) + "</dd>" +
           (d.extraHours ? "<dt>" + d.extraHours + " hora(s) adicional(is)</dt><dd>" + brl(q.extra) + "</dd>" : "") +
           "<dt>Taxa de limpeza</dt><dd>" + brl(q.cleaning) + "</dd>" +
-          (d.optionals.length ? "<dt>Opcionais (" + esc(d.optionals.join(", ")) + ")</dt><dd>a consultar</dd>" : "") +
           '<dt class="total">Total estimado</dt><dd class="total" data-total="' + q.total + '">' + brl(q.total) + "</dd></dl>" +
           "<small>Horas adicionais sujeitas à disponibilidade. Sujeito à confirmação da data.</small>";
         if (window.animateEstimate) window.animateEstimate($("q-estimate"));
       }
+      const BUSY_MSG = "Esta data já está reservada. Escolha outra no calendário ou fale conosco pelo WhatsApp.";
+      const avail = window.SophiaAvail || { state: { ready: true }, isBooked: () => false, ready: Promise.resolve() };
+      const isBooked = (k) => !!k && avail.isBooked(k);
+      avail.ready.then(renderEstimate);
       form.addEventListener("input", renderEstimate);
       form.addEventListener("change", renderEstimate);
       renderEstimate();
 
       // Envio: abre o WhatsApp com o pedido formatado
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!avail.state.ready) await avail.ready; // consulta curta (timeout 5 s); falha não bloqueia
         const err = $("q-error");
         const d = data();
         let msg = "";
@@ -389,8 +382,12 @@
         else if (d.date < todayStr) msg = "A data não pode ser anterior a hoje.";
         else if (d.date > S.HOLIDAYS_MAX) msg = "Para datas após " + fmtDate(S.HOLIDAYS_MAX) + ", fale direto conosco pelo WhatsApp.";
         else if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) msg = "Data inválida.";
+        else if (isBooked(d.date)) msg = BUSY_MSG;
         else if (!$("q-rules").checked) msg = "É preciso aceitar as regras da casa para enviar.";
         err.hidden = !msg; err.textContent = msg;
+        const bad = !msg ? "" : /nome e WhatsApp|WhatsApp com DDD/.test(msg) ? ($("q-name").value.trim() ? "q-phone" : "q-name") : /data|Data|datas/.test(msg) ? "q-date" : "q-rules";
+        form.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
+        if (bad) { $(bad).setAttribute("aria-invalid", "true"); $(bad).focus({ preventScroll: false }); }
         if (msg) return;
 
         const q = S.quote(d);
@@ -401,7 +398,6 @@
           "Data: " + fmtDate(d.date),
           "Tipo de evento: " + $("q-type").value,
           "Horas adicionais: " + d.extraHours,
-          "Opcionais: " + (d.optionals.length ? d.optionals.join(", ") + " (valor a consultar)" : "nenhum"),
           "",
           "Diária (" + S.HOURS_INCLUDED + "h): " + brlText(q.rate),
           "Horas adicionais: " + brlText(q.extra),
@@ -413,7 +409,7 @@
         window.open(waLink(lines.join("\n")), "_blank", "noopener");
         $("q-sign").href = "contrato.html?" + new URLSearchParams({ date: d.date, type: $("q-type").value }).toString();
         $("q-after").hidden = false;
-        showToast("Abrindo o WhatsApp com o seu pedido!");
+        showToast(avail.state.failed ? "Abrindo o WhatsApp. Não deu para checar a agenda agora; confirmaremos a data com você." : "Abrindo o WhatsApp com o seu pedido!");
       });
     })();
   </script>

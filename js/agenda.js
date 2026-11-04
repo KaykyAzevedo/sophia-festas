@@ -1,8 +1,10 @@
 /* =========================================================
-   Agenda da equipe — protótipo sem back end.
+   Agenda da equipe.
    Casa única, locada por diária (só o espaço): conflito por DATA.
    Preços e regras vêm de window.SOPHIA (js/config.js).
-   Os dados ficam só no navegador (localStorage).
+   Dois modos, conforme js/supabase-config.js:
+   - vazio: MODO LOCAL, dados só no navegador (localStorage);
+   - preenchido: Supabase (login real, reservas no banco, js/supabase-client.js).
    ========================================================= */
 (function () {
   const KEY = "sophia.bookings.v2";
@@ -15,6 +17,8 @@
   if (!S) console.error("js/config.js não carregou: window.SOPHIA indefinido.");
   const OPTIONALS = (S && S.OPTIONALS) || [];
   const EVENT_TYPES = ((S && S.EVENT_TYPES) || ["Outro"]).map((t) => (typeof t === "string" ? t : t.label || t.id));
+
+  const DB = window.SophiaDB && window.SophiaDB.enabled ? window.SophiaDB : null;
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
@@ -71,8 +75,57 @@
     return seed();
   }
   function save() {
+    if (DB) return; // com Supabase os dados vivem no banco, nunca no localStorage
     try { localStorage.setItem(KEY, JSON.stringify(bookings)); } catch (e) {}
   }
+  /* ---------- banco (Supabase): tradução reserva <-> linha ---------- */
+  const STATUS_TO_DB = { "Confirmada": "confirmada", "Pré-reserva": "pre", "Cancelada": "cancelada" };
+  const STATUS_FROM_DB = { confirmada: "Confirmada", pre: "Pré-reserva", cancelada: "Cancelada" };
+  const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+  function toRow(b) {
+    return {
+      data: b.date, status: STATUS_TO_DB[b.status] || "pre", cliente: b.client, telefone: b.phone || null,
+      tipo_evento: b.type || null, horas_extras: Math.max(0, Math.floor(Number(b.extraHours) || 0)), total: Number(b.value) || 0,
+      opcionais: b.opts || [], obs: b.notes || null, pagamento: { pay: b.pay, deposit: Number(b.deposit) || 0 },
+      detalhes: { start: b.start, end: b.end, guests: b.guests, term: b.term, termCode: b.termCode, manual: !!b.manual, optManual: b.optManual || {} },
+    };
+  }
+  function fromRow(r) {
+    const d = obj(r.detalhes), p = obj(r.pagamento);
+    return migrate({
+      id: r.id, client: r.cliente, phone: r.telefone, type: r.tipo_evento, date: r.data, start: d.start, end: d.end, guests: d.guests,
+      extraHours: r.horas_extras, opts: r.opcionais, optManual: d.optManual, term: d.term, termCode: d.termCode,
+      manual: d.manual !== undefined ? d.manual : true, value: r.total, deposit: p.deposit, pay: p.pay,
+      status: STATUS_FROM_DB[r.status] || "Pré-reserva", notes: r.obs,
+    });
+  }
+
+  /* ---------- indicador de sincronização ---------- */
+  let syncing = 0;
+  function setSync(state, msg) {
+    const el = $("#sync");
+    if (!DB) { el.textContent = "Modo local · dados só neste navegador"; el.className = "sync"; return; }
+    el.className = "sync " + state;
+    el.textContent = state === "busy" ? "↻ Sincronizando…" : state === "err" ? "⚠ " + (msg || "Erro ao sincronizar") + " — tentar de novo" : "● Sincronizado";
+  }
+  // executa uma operação no banco mostrando o estado; propaga o erro
+  async function track(fn) {
+    syncing++; setSync("busy");
+    try { const r = await fn(); syncing--; if (!syncing) setSync("ok"); return r; }
+    catch (err) {
+      syncing--;
+      setSync("err", err.friendly);
+      if (err.code === "auth") { showToast("Sua sessão expirou. Entre novamente."); setTimeout(() => location.reload(), 1500); }
+      throw err;
+    }
+  }
+  async function loadFromDb() {
+    const rows = await track(() => DB.list());
+    bookings = rows.map(fromRow);
+    render();
+  }
+  $("#sync").addEventListener("click", () => { if (DB && $("#sync").classList.contains("err")) loadFromDb().catch(() => {}); });
+
   function seed() {
     const t = new Date();
     const at = (offset) => iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + offset));
@@ -100,7 +153,7 @@
     });
   }
 
-  let bookings = load();
+  let bookings = DB ? [] : load();
   let view = new Date(); view.setDate(1);
   let selectedDay = null;
 
@@ -108,21 +161,92 @@
   function enter() {
     $("#login").style.display = "none";
     $("#dash").classList.add("on");
+    setSync("ok");
     render();
   }
-  $("#login-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    try { sessionStorage.setItem(SESSION, "1"); } catch (err) {}
-    enter();
-    showToast("Que bom te ver de novo na agenda ✦");
-  });
-  function logout() {
-    try { sessionStorage.removeItem(SESSION); } catch (err) {}
-    location.reload();
+  const setHidden = (sel, on) => { $(sel).hidden = on; };
+  const showErr = (sel, msg) => { const w = $(sel); w.textContent = msg || ""; w.classList.toggle("on", !!msg); };
+  function showMsg(msg) { const m = $("#l-msg"); m.textContent = msg || ""; m.hidden = !msg; }
+
+  if (!DB) {
+    // modo local: comportamento do protótipo (qualquer usuário/senha entra)
+    $("#export-open").hidden = false;
+    setSync("ok");
+    $("#login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      try { sessionStorage.setItem(SESSION, "1"); } catch (err) {}
+      enter();
+      showToast("Que bom te ver de novo na agenda ✦");
+    });
+    const logoutLocal = () => {
+      try { sessionStorage.removeItem(SESSION); } catch (err) {}
+      location.reload();
+    };
+    $("#logout").addEventListener("click", logoutLocal);
+    $("#m-logout").addEventListener("click", logoutLocal);
+    try { if (sessionStorage.getItem(SESSION)) enter(); } catch (err) {}
+  } else {
+    // Supabase: e-mail + senha reais, só administradores entram
+    $("label[for=l-user]").textContent = "E-mail";
+    Object.assign($("#l-user"), { type: "email", value: "", autocomplete: "username", required: true });
+    Object.assign($("#l-pass"), { value: "", required: true });
+    $("#l-forgot").hidden = false;
+    $("#import-open").hidden = false;
+    setSync("ok");
+
+    const busyLogin = (on) => { $("#l-submit").disabled = on; $("#r-submit").disabled = on; };
+    // depois de autenticar: confere se a conta é de administrador
+    async function admit() {
+      let ok;
+      try { ok = await DB.isAdmin(); } catch (err) { await DB.signOut(); throw err; }
+      if (!ok) { await DB.signOut(); throw DB.fail("Esta conta não tem permissão de administrador.", 403, "forbidden"); }
+      const u = DB.user();
+      if (u && u.email) $(".side-user small").textContent = u.email;
+      enter();
+      await loadFromDb().catch(() => {}); // erro já aparece no indicador
+    }
+    $("#login-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); showErr("#l-err"); showMsg("");
+      busyLogin(true);
+      try { await DB.signIn($("#l-user").value.trim(), $("#l-pass").value); $("#l-pass").value = ""; await admit(); }
+      catch (err) { showErr("#l-err", err.friendly || "Não foi possível entrar."); }
+      finally { busyLogin(false); }
+    });
+    $("#l-forgot").addEventListener("click", async () => {
+      showErr("#l-err"); showMsg("");
+      const email = $("#l-user").value.trim();
+      if (!email) { showErr("#l-err", "Digite seu e-mail acima e clique de novo em “Esqueci minha senha”."); $("#l-user").focus(); return; }
+      busyLogin(true);
+      try {
+        await DB.recover(email);
+        // mesma resposta exista ou não a conta (não revela quais e-mails são cadastrados)
+        showMsg("Se este e-mail tiver acesso, você receberá um link para redefinir a senha. Confira também o spam.");
+      } catch (err) { showErr("#l-err", err.friendly || "Não foi possível enviar o e-mail."); }
+      finally { busyLogin(false); }
+    });
+    $("#reset-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); showErr("#r-err");
+      const p1 = $("#r-pass").value;
+      if (p1 !== $("#r-pass2").value) { showErr("#r-err", "As senhas não são iguais."); return; }
+      busyLogin(true);
+      try { await DB.updatePassword(p1); $("#r-pass").value = $("#r-pass2").value = ""; await admit(); }
+      catch (err) { showErr("#r-err", err.friendly || "Não foi possível salvar a senha."); }
+      finally { busyLogin(false); }
+    });
+    async function logoutDb() { await DB.signOut(); location.reload(); }
+    $("#logout").addEventListener("click", logoutDb);
+    $("#m-logout").addEventListener("click", logoutDb);
+
+    // ao abrir: link de recuperação de senha? senão, sessão guardada?
+    (async () => {
+      try {
+        const rec = await DB.consumeRecoveryHash();
+        if (rec.error) showErr("#l-err", rec.error);
+        if (rec.recovery) { setHidden("#login-form", true); setHidden("#reset-form", false); return; }
+        if (await DB.restore()) await admit();
+      } catch (err) { showErr("#l-err", err.friendly || "Não foi possível restaurar a sessão."); }
+    })();
   }
-  $("#logout").addEventListener("click", logout);
-  $("#m-logout").addEventListener("click", logout);
-  try { if (sessionStorage.getItem(SESSION)) enter(); } catch (err) {}
 
   /* ---------- navegação entre visões ---------- */
   $$("[data-view]").forEach((b) =>
@@ -196,7 +320,7 @@
 
   function evCard(b) {
     const d = parse(b.date);
-    return `<div class="ev" data-id="${b.id}">
+    return `<div class="ev" data-id="${esc(b.id)}">
       <div class="ev-date"><b>${pad(d.getDate())}</b><small>${MONTHS[d.getMonth()].slice(0, 3)}</small></div>
       <div><h4>${esc(b.client)}</h4><p>${esc(b.type)} · ${esc(b.start)}–${esc(b.end)} · ${brl(b.value)}</p></div>
       <span class="badge ${statusClass(b.status)}">${esc(b.status)}</span>
@@ -257,7 +381,7 @@
       .filter((b) => (!q || b.client.toLowerCase().includes(q)) && (!st || b.status === st) && (!py || b.pay === py))
       .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
     $("#tbody").innerHTML = rows.length
-      ? rows.map((b) => `<tr class="row" data-id="${b.id}">
+      ? rows.map((b) => `<tr class="row" data-id="${esc(b.id)}">
           <td>${parse(b.date).toLocaleDateString("pt-BR")}${b.status !== "Cancelada" && dups[b.date] > 1 ? ' <span class="badge cancel" title="Mais de uma reserva neste dia">⚠ conflito</span>' : ""}<br><small style="color:var(--muted)">${esc(b.start)}–${esc(b.end)}</small></td>
           <td>${esc(b.client)}<br><small style="color:var(--muted)">${esc(b.phone || "")}</small></td>
           <td>${esc(b.type)}<br><small style="color:var(--muted)">${b.term === "Assinado" ? "termo assinado" + (b.termCode ? " · " + esc(b.termCode) : "") : "termo não assinado"}</small></td>
@@ -394,10 +518,10 @@
   });
 
   /* ---------- exportar disponibilidade (js/disponibilidade.js) ---------- */
-  // só datas (sem dados do cliente): reservas não canceladas de hoje em diante
+  // só datas (sem dados do cliente): reservas CONFIRMADAS de hoje em diante (só elas bloqueiam no site)
   function availabilityText() {
     const today = iso(new Date());
-    const dates = [...new Set(bookings.filter((b) => b.status !== "Cancelada" && b.date >= today).map((b) => b.date))].sort();
+    const dates = [...new Set(bookings.filter((b) => b.status === "Confirmada" && b.date >= today).map((b) => b.date))].sort();
     return { dates, text: `window.SOPHIA_BOOKED = [${dates.map((d) => `'${d}'`).join(", ")}];\n` };
   }
   const exportModal = $("#export-modal");
@@ -406,7 +530,7 @@
   $("#export-open").addEventListener("click", () => {
     const { dates, text } = availabilityText();
     $("#x-text").value = text;
-    $("#x-sub").textContent = `${dates.length} ${dates.length === 1 ? "data" : "datas"} (confirmadas e pré-reservas futuras; canceladas ficam de fora, sem nenhum dado de cliente).`;
+    $("#x-sub").textContent = `${dates.length} ${dates.length === 1 ? "data" : "datas"} (só reservas confirmadas e futuras; pré-reservas e canceladas ficam de fora, sem nenhum dado de cliente).`;
     exportModal.classList.add("on");
     $("#x-copy").focus();
   });
@@ -476,10 +600,17 @@
     w.classList.add("on");
   }, true);
 
-  $("#booking-form").addEventListener("submit", (e) => {
+  const modalError = (msg) => { const w = $("#b-err"); w.textContent = "⚠ " + msg; w.classList.add("on"); };
+
+  $("#booking-form").addEventListener("submit", async (e) => {
     $("#b-err").classList.remove("on");
     e.preventDefault();
-    if (conflicts().length && !confirm("A casa já tem reserva nesta data. Salvar mesmo assim?")) return;
+    if (DB && syncing) { modalError("Aguarde a sincronização terminar para salvar."); return; }
+    if (conflicts().length) {
+      // no banco a data é única (índice parcial): não deixa nem tentar
+      if (DB) { modalError("Já existe uma reserva ativa nesta data. Cancele ou mude a data de uma delas."); return; }
+      if (!confirm("A casa já tem reserva nesta data. Salvar mesmo assim?")) return;
+    }
     const date = f.date.value;
     const data = {
       id: f.id.value, client: f.client.value.trim(), phone: f.phone.value.trim(), type: f.type.value, date,
@@ -490,9 +621,10 @@
       status: f.status.value, notes: f.notes.value.trim(),
     };
     const isNew = !data.id;
+    const prev = bookings;
     if (isNew) {
-      data.id = "b" + Date.now();
-      bookings.push(data);
+      data.id = (DB ? "tmp-" : "b") + Date.now();
+      bookings = [...bookings, data];
     } else {
       bookings = bookings.map((b) => (b.id === data.id ? data : b));
     }
@@ -503,17 +635,68 @@
     selectedDay = data.date;
     render();
     closeModal();
-    showToast(isNew ? `Reserva de ${esc(data.client)} criada ✦` : "Reserva atualizada ✦");
+    if (!DB) { showToast(isNew ? `Reserva de ${esc(data.client)} criada ✦` : "Reserva atualizada ✦"); return; }
+
+    // atualização otimista: já aparece na tela; se o banco recusar, volta ao que era e reabre o formulário
+    const tempId = data.id;
+    try {
+      const saved = fromRow(await track(() => (isNew ? DB.insert(toRow(data)) : DB.update(data.id, toRow(data)))));
+      bookings = bookings.map((b) => (b.id === tempId ? saved : b));
+      selectedDay = saved.date;
+      render();
+      showToast(isNew ? `Reserva de ${esc(data.client)} criada ✦` : "Reserva atualizada ✦");
+    } catch (err) {
+      bookings = prev;
+      render();
+      openModal(isNew ? null : data.id);
+      fill(Object.assign({}, data, { id: isNew ? "" : data.id }));
+      checkConflict();
+      modalError((err.friendly || "Não foi possível salvar.") + " Nada foi alterado.");
+    }
   });
 
-  $("#b-delete").addEventListener("click", () => {
+  $("#b-delete").addEventListener("click", async () => {
     const id = f.id.value;
     const b = bookings.find((x) => x.id === id);
     if (!b || !confirm(`Excluir a reserva de ${b.client}?`)) return;
+    if (DB && syncing) { modalError("Aguarde a sincronização terminar para excluir."); return; }
+    const prev = bookings;
     bookings = bookings.filter((x) => x.id !== id);
     save();
     render();
     closeModal();
-    showToast("Reserva excluída.");
+    if (!DB) { showToast("Reserva excluída."); return; }
+    try { await track(() => DB.remove(id)); showToast("Reserva excluída."); }
+    catch (err) {
+      bookings = prev; render();
+      showToast("Não foi possível excluir: " + esc(err.friendly || "erro desconhecido") + " A reserva foi mantida.");
+    }
+  });
+
+  /* ---------- importar reservas do localStorage para o banco ---------- */
+  $("#import-open").addEventListener("click", async () => {
+    if (!DB || syncing) return;
+    let local = [];
+    try { const a = JSON.parse(localStorage.getItem(KEY) || "[]"); if (Array.isArray(a)) local = a; } catch (e) {}
+    // ignora os exemplos de demonstração (ids "seed…") do modo local
+    local = local.filter((b) => b && b.date && !String(b.id || "").startsWith("seed")).map(migrate);
+    if (!local.length) { showToast("Não há reservas salvas neste navegador para importar."); return; }
+    if (!confirm(`Enviar ${local.length} reserva(s) deste navegador para o banco?\n\nReservas iguais (mesma data e cliente) ou em datas já ocupadas serão ignoradas. Nada é apagado deste navegador.`)) return;
+    let ok = 0, dup = 0, conflict = 0, failed = 0;
+    try {
+      await loadFromDb(); // lista atual do banco, para detectar duplicadas
+      for (const b of local) {
+        const key = (x) => x.date + "|" + String(x.client).trim().toLowerCase();
+        if (bookings.some((x) => key(x) === key(b))) { dup++; continue; }
+        try {
+          const saved = fromRow(await track(() => DB.insert(toRow(b))));
+          bookings = [...bookings, saved]; ok++;
+        } catch (err) {
+          if (err.code === "23505") conflict++; else if (err.code === "auth") return; else failed++;
+        }
+      }
+    } catch (err) { showToast("Importação interrompida: " + esc(err.friendly || "erro desconhecido")); return; }
+    render();
+    showToast(`Importação: ${ok} enviada(s), ${dup} já existia(m), ${conflict} em data ocupada, ${failed} com erro.`);
   });
 })();

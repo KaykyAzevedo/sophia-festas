@@ -23,8 +23,8 @@
   const ITEM_CAT = {
     "Área para decoração de festa": "estrutura", "2 banheiros (feminino e masculino)": "estrutura", "10 jogos de mesa com 4 cadeiras cada": "estrutura",
     "Piscina de 85 m², a maior da região": "lazer", "Totó (pebolim)": "lazer", "Sinuca": "lazer", "Sistema de som": "lazer",
-    "Churrasqueira": "cozinha", "Fogão industrial de 6 bocas": "cozinha", "Freezer": "cozinha", "Geladeira": "cozinha",
-    "Wi-Fi": "conforto", "Televisão": "conforto", "Monitoramento por câmeras": "seguranca",
+    "Churrasqueira": "cozinha", "Fogão industrial de 6 bocas": "cozinha", "Freezer": "cozinha",
+    "Wi-Fi": "conforto", "Monitoramento por câmeras": "seguranca",
   };
   const incl = $("included-list");
   if (incl && S.INCLUDED) {

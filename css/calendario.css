@@ -12,10 +12,11 @@
 .cal-week span { text-align: center; font-family: var(--font-display); font-size: .64rem; letter-spacing: .12em; color: var(--silver-dim); padding-bottom: .5rem; }
 .cal-grid.swap { animation: cal-in .35s ease both; }
 @keyframes cal-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.cal-day { position: relative; aspect-ratio: 1; min-height: 38px; border: 0; border-radius: 12px; cursor: pointer; font: 500 .92rem var(--font-body); color: var(--text); background: rgba(47,123,255,.08); box-shadow: 0 0 0 1px rgba(106,168,255,.3) inset; transition: background .25s, box-shadow .25s, transform .25s; }
+.cal-day { position: relative; aspect-ratio: 1; min-height: 44px; border: 0; border-radius: 12px; cursor: pointer; font: 500 .92rem var(--font-body); color: var(--text); background: rgba(47,123,255,.08); box-shadow: 0 0 0 1px rgba(106,168,255,.3) inset; transition: background .25s, box-shadow .25s, transform .25s; }
 .cal-day em { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: .6rem; color: var(--blue-ice); line-height: 1; }
 .cal-day.is-free:hover { background: rgba(47,123,255,.26); box-shadow: 0 0 0 1px rgba(185,214,255,.7) inset; transform: translateY(-2px); }
 .cal-day.is-busy { color: var(--silver-dim); background: repeating-linear-gradient(135deg, rgba(138,148,166,.16) 0 4px, rgba(138,148,166,.04) 4px 8px); box-shadow: 0 0 0 1px rgba(138,148,166,.3) inset; text-decoration: line-through; text-decoration-color: rgba(201,209,220,.5); }
+.cal-day.is-wait { opacity: .45; cursor: progress; }
 .cal-day.is-past { color: rgba(138,148,166,.45); background: transparent; box-shadow: 0 0 0 1px rgba(138,148,166,.12) inset; cursor: default; }
 .cal-day.is-today { box-shadow: 0 0 0 1px rgba(106,168,255,.3) inset, 0 0 0 2px var(--blue-soft); }
 .cal-day.is-sel { color: #fff; background: linear-gradient(135deg, #2f7bff, #1f5fd6); box-shadow: 0 0 0 1px rgba(185,214,255,.7) inset, 0 8px 22px -8px var(--blue-glow); }
@@ -27,6 +28,7 @@
 .lg-busy { background: repeating-linear-gradient(135deg, rgba(138,148,166,.4) 0 3px, rgba(138,148,166,.1) 3px 6px); box-shadow: 0 0 0 1px rgba(138,148,166,.4) inset; }
 .lg-past { box-shadow: 0 0 0 1px rgba(138,148,166,.25) inset; }
 .lg-star { width: auto; }
+.cal-demo[hidden] { display: none; }
 .cal-demo { margin-top: .8rem; font-size: .72rem; font-style: italic; color: var(--blue-soft); }
 .cal-panel { padding: 1.5rem 1.4rem; min-height: 190px; display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; justify-content: center; }
 .cal-panel.pop { animation: cal-in .35s ease both; }

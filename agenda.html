@@ -24,8 +24,19 @@
       <form id="login-form">
         <div class="field"><label for="l-user">Usuário</label><input id="l-user" value="equipe" autocomplete="username"></div>
         <div class="field"><label for="l-pass">Senha</label><input id="l-pass" type="password" value="sophia" autocomplete="current-password"></div>
-        <button class="btn btn-primary" type="submit">Entrar</button>
+        <div class="warn err" id="l-err" role="alert"></div>
+        <button class="btn btn-primary" type="submit" id="l-submit">Entrar</button>
+        <button type="button" class="link-btn" id="l-forgot" hidden>Esqueci minha senha</button>
       </form>
+      <form id="reset-form" hidden>
+        <input type="email" autocomplete="username" tabindex="-1" aria-hidden="true" style="display:none" id="r-user">
+        <p class="hint" style="margin:0 0 .6rem">Defina uma nova senha (mínimo 8 caracteres).</p>
+        <div class="field"><label for="r-pass">Nova senha</label><input id="r-pass" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="field"><label for="r-pass2">Repita a nova senha</label><input id="r-pass2" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="warn err" id="r-err" role="alert"></div>
+        <button class="btn btn-primary" type="submit" id="r-submit">Salvar nova senha</button>
+      </form>
+      <p class="hint" id="l-msg" role="status" hidden></p>
       <p class="hint">Área da equipe — acesso restrito</p>
       <a class="back-link" href="index.html">← Voltar ao site</a>
     </div>
@@ -64,7 +75,9 @@
           <p id="today-label"></p>
         </div>
         <div class="top-actions">
-          <button class="btn btn-ghost" id="export-open" type="button">Exportar disponibilidade para o site</button>
+          <button type="button" class="sync" id="sync" aria-live="polite"></button>
+          <button class="btn btn-ghost" id="import-open" type="button" hidden>Importar reservas deste navegador</button>
+          <button class="btn btn-ghost" id="export-open" type="button" hidden>Exportar disponibilidade para o site</button>
           <button class="btn btn-primary" data-new>+ Nova reserva</button>
         </div>
       </div>
@@ -93,6 +106,7 @@
               <span><i class="dot holiday"></i>★ Feriado / data comemorativa</span>
               <span><i class="dot busy"></i>Dia reservado</span>
             </div>
+            <p class="site-note">Só reservas <b>confirmadas</b> aparecem como indisponíveis no site.</p>
           </div>
 
           <div class="panel metal-frame">
@@ -163,6 +177,7 @@
         <div class="money">
           <div class="field"><label for="b-status">Status</label>
             <select id="b-status"><option>Pré-reserva</option><option>Confirmada</option><option>Cancelada</option></select>
+            <small class="field-hint">Só “Confirmada” aparece como indisponível no site.</small>
           </div>
           <div class="field"><button type="button" class="btn btn-ghost" id="b-recalc" style="display:none">Recalcular valor</button></div>
         </div>
@@ -184,6 +199,7 @@
     <div class="modal metal-frame" role="dialog" aria-modal="true" aria-labelledby="x-title">
       <h3 id="x-title">Disponibilidade para o site</h3>
       <p class="sub" id="x-sub"></p>
+      <!-- exportação manual: só no modo local (com Supabase o site lê booked_dates() direto do banco) -->
       <textarea id="x-text" class="export-text" readonly rows="8" aria-label="Conteúdo de js/disponibilidade.js"></textarea>
       <p class="sub" style="margin:.8rem 0 0">Como publicar: copie (ou baixe) este conteúdo, cole no arquivo <b>js/disponibilidade.js</b> do site, substituindo tudo, e publique de novo.</p>
       <div class="modal-actions">
@@ -197,6 +213,8 @@
   <script src="js/brand.js"></script>
   <script src="js/magic.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
   <script src="js/agenda.js"></script>
 </body>
 </html>

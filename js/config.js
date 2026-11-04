@@ -30,8 +30,8 @@
     CLEANING_FEE: 150,      // cobrada à parte
 
     // Feriados nacionais e datas comemorativas (2026 e 2027) — tratadas como "weekend".
-    // ATENÇÃO: a lista só cobre até 2027-12-31; precisa ser estendida (e HOLIDAYS_MAX atualizado) para datas posteriores.
-    HOLIDAYS_MAX: "2027-12-31",
+    // ATENÇÃO: a lista só cobre até 2028-12-31; precisa ser estendida (e HOLIDAYS_MAX atualizado) para datas posteriores.
+    HOLIDAYS_MAX: "2028-12-31",
     HOLIDAYS: [
       // 2026
       "2026-01-01", // Confraternização Universal
@@ -75,6 +75,28 @@
       "2027-12-24",
       "2027-12-25",
       "2027-12-31",
+      // 2028 (datas móveis calculadas: Páscoa 16/04)
+      "2028-01-01",
+      "2028-02-28",
+      "2028-02-29", // Carnaval
+      "2028-04-14", // Sexta-feira Santa
+      "2028-04-16", // Páscoa
+      "2028-04-21",
+      "2028-05-01",
+      "2028-05-14", // Dia das Mães
+      "2028-06-15", // Corpus Christi
+      "2028-06-12", // Dia dos Namorados
+      "2028-06-24", // São João
+      "2028-08-13", // Dia dos Pais
+      "2028-09-07",
+      "2028-10-12", // N. Sra. Aparecida / Dia das Crianças
+      "2028-10-31", // Halloween
+      "2028-11-02",
+      "2028-11-15",
+      "2028-11-20",
+      "2028-12-24",
+      "2028-12-25",
+      "2028-12-31",
     ],
 
     OPTIONALS: [
@@ -90,7 +112,7 @@
 
     INCLUDED: [
       "Monitoramento por câmeras", "Piscina de 85 m², a maior da região", "Área para decoração de festa", "Churrasqueira",
-      "Totó (pebolim)", "Sinuca", "Freezer", "Geladeira", "Televisão", "Wi-Fi", "Sistema de som",
+      "Totó (pebolim)", "Sinuca", "Freezer", "Wi-Fi", "Sistema de som",
       "10 jogos de mesa com 4 cadeiras cada", "Fogão industrial de 6 bocas", "2 banheiros (feminino e masculino)",
     ],
 

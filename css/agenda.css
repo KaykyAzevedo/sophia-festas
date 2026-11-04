@@ -38,7 +38,17 @@ body.app { min-height: 100vh; }
 
 .main { padding: 1.8rem clamp(1rem, 3vw, 2.4rem) 3rem; min-width: 0; }
 .topbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.6rem; }
-.top-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+[hidden] { display: none !important; }
+.top-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.sync { font: inherit; font-size: .72rem; letter-spacing: .04em; color: var(--muted); background: none; border: 0; padding: .3rem .5rem; cursor: default; }
+.sync.ok { color: #8fe0b0; }
+.sync.busy { color: var(--blue-ice); }
+.sync.err { color: #ff9aa8; cursor: pointer; text-decoration: underline; }
+.link-btn { display: block; margin: .8rem auto 0; background: none; border: 0; color: var(--blue-ice); font: inherit; font-size: .78rem; cursor: pointer; text-decoration: underline; }
+.site-note { margin: .5rem 0 0; font-size: .7rem; color: var(--muted); }
+.site-note b { color: var(--blue-ice); font-weight: 500; }
+.field-hint { display: block; margin-top: .3rem; font-size: .68rem; color: var(--muted); }
+#reset-form { display: grid; gap: .9rem; }
 .export-text {
   width: 100%; box-sizing: border-box; resize: vertical; padding: .8rem 1rem; border-radius: 12px; font: .8rem/1.5 ui-monospace, Consolas, monospace;
   background: rgba(3,4,9,.6); color: var(--blue-ice); border: 1px solid var(--line);

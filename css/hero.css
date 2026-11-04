@@ -151,11 +151,11 @@ html, body { overflow-x: clip; }
 .pc-badge { position: relative; display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 1.1rem; border-radius: 999px; font-family: var(--font-display); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #1648ad, #2f7bff); box-shadow: 0 0 0 1px rgba(185,214,255,.45) inset, 0 8px 24px -10px var(--blue-glow); }
 .pc-badge svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .pc-badge b { font-weight: 500; }
-.pc-from { position: relative; margin-top: 1.6rem; font-family: var(--font-display); font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: var(--blue-ice); }
-.pc-price { position: relative; display: inline-flex; align-items: baseline; justify-content: center; gap: .12em; margin: .3rem 0 0; font-family: var(--font-serif); font-weight: 500; font-size: clamp(3.6rem, 12vw, 6rem); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+.pc-from { position: relative; margin-top: 1.6rem; font-family: var(--font-display); font-size: clamp(.9rem, 2.4vw, 1.15rem); letter-spacing: .26em; text-transform: uppercase; color: var(--blue-ice); }
+.pc-price { position: relative; display: inline-flex; align-items: baseline; justify-content: center; gap: .12em; margin: .3rem 0 0; font-family: var(--font-serif); font-weight: 500; font-size: clamp(4.6rem, 17vw, 8.6rem); line-height: 1.02; font-variant-numeric: lining-nums tabular-nums; }
 .pc-price i { font-style: normal; font-size: .42em; margin-right: .1em; }
 .pc-price small { font-size: .42em; opacity: .85; }
-.pc-sub { position: relative; color: var(--muted); font-size: .9rem; letter-spacing: .08em; }
+.pc-sub { position: relative; color: var(--muted); font-size: .9rem; letter-spacing: .06em; max-width: 30ch; margin-top: .3rem; }
 .pc-cta { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2rem; }
 
 .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; max-width: 1000px; margin: 1.6rem auto 0; text-align: left; }
@@ -173,15 +173,6 @@ html, body { overflow-x: clip; }
 .dia-block { margin-top: clamp(4rem, 9vw, 6.5rem); display: flex; flex-direction: column; align-items: center; }
 .dia-h { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.15; margin: .5rem 0 2rem; }
 .dia-h em { font-style: italic; color: var(--blue-ice); }
-.dia-note { color: var(--muted); font-size: .85rem; max-width: 520px; margin: 1.2rem 0 1.8rem; }
-.calc { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: .8rem; max-width: 980px; }
-.calc-item { display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-width: 190px; padding: 1.2rem 1.4rem; border-radius: 16px; background: rgba(12,20,44,.5); box-shadow: 0 0 0 1px rgba(185,214,255,.18) inset; }
-.calc-item span { font-family: var(--font-display); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-ice); }
-.calc-item b { font-family: var(--font-serif); font-weight: 500; font-size: 1.75rem; line-height: 1.1; color: #fff; font-variant-numeric: lining-nums; }
-.calc-item small { color: var(--muted); font-size: .78rem; }
-.calc-item.total { background: linear-gradient(135deg, rgba(22,72,173,.7), rgba(47,123,255,.4)); box-shadow: 0 0 0 1px rgba(185,214,255,.5) inset, 0 14px 40px -18px var(--blue-glow); }
-.calc-item.total span { color: #fff; }
-.calc-op { align-self: center; font-family: var(--font-serif); font-size: 1.8rem; color: var(--blue-soft); }
 .dia-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; max-width: 860px; }
 .dia-chips li { padding: .6rem 1.25rem; border-radius: 999px; font-size: .9rem; color: var(--blue-ice); background: rgba(47,123,255,.07); box-shadow: 0 0 0 1px rgba(106,168,255,.35) inset; opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .7s var(--e), transform .7s var(--e), background .3s, box-shadow .3s; transition-delay: calc(var(--i, 0) * 70ms); }
 .dia-chips li::before { content: "✦"; margin-right: .55rem; font-size: .7em; color: var(--blue-soft); }
@@ -209,9 +200,6 @@ html, body { overflow-x: clip; }
   .steps li { display: grid; grid-template-columns: 52px 1fr; column-gap: 1.1rem; align-items: start; }
   .st-n { grid-row: span 2; margin: 0; }
   .steps p { margin: 0; max-width: none; }
-  .calc { flex-direction: column; align-items: stretch; max-width: 420px; width: 100%; }
-  .calc-op { align-self: center; line-height: 1; }
-  .calc-item { min-width: 0; }
 }
 @media (max-width: 480px) { .dia-cta .pc-cta .btn { width: 100%; justify-content: center; } }
 
