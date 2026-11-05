@@ -1,6 +1,6 @@
 /* =========================================================
-   Seções do index: incluso, opcionais, regras, contato (mapa/total animado), rodapé.
-   Tudo vem do config (SOPHIA): itens inclusos, opcionais, regras, endereço e WhatsApp.
+   Seções do index: incluso, regras, contato (mapa/total animado), rodapé.
+   Tudo vem do config (SOPHIA): itens inclusos, regras, endereço e WhatsApp.
    JS puro; animações só em transform/opacity; prefers-reduced-motion = sem animação.
    ========================================================= */
 (function () {
@@ -33,24 +33,6 @@
     incl.innerHTML = items.map((it, i) =>
       '<li class="inc-card st" style="--i:' + i + '"><span class="inc-ic">' + CAT[it.c][1] + "</span>" +
       '<span class="inc-tx"><small>' + CAT[it.c][0] + "</small><b>" + esc(it.t) + "</b></span></li>").join("");
-  }
-
-  /* ---------- #opcionais: cards premium com consulta no WhatsApp ---------- */
-  const OPT = {
-    "telao": { icon: I('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'), photo: "piscina-telao", big: true, note: "Junto à piscina, para noites de cinema e jogos." },
-    "rede-futevolei": { icon: I('<path d="M3 4v16M21 4v16M3 8h18M3 12h18M3 16h18M7 8v8M11 8v8M15 8v8M19 8v8"/>'), photo: null, note: "Para animar a área externa." },
-  };
-  const opts = $("optionals-list");
-  if (opts && S.OPTIONALS) {
-    opts.innerHTML = S.OPTIONALS.map((o, i) => {
-      const d = OPT[o.id] || { icon: CAT.estrutura[1], photo: null, note: "" };
-      const photo = d.photo ? '<picture class="opt-bg"><source type="image/webp" srcset="img/' + d.photo + '-800.webp"><img src="img/' + d.photo + '.jpg" alt="" width="1448" height="1086" loading="lazy" decoding="async"></picture>' : "";
-      const href = waLink("Olá! Vim pelo site da Sophia Festas e gostaria de consultar o valor do opcional: " + o.label + ".");
-      return '<article class="opt-card2 st' + (d.big ? " big" : "") + (d.photo ? " has-photo" : "") + '" style="--i:' + i + '">' + photo +
-        '<span class="opt-badge">Sob consulta</span><span class="opt-ic">' + d.icon + "</span>" +
-        '<div class="opt-body"><h3>' + esc(o.label) + "</h3><p>" + esc(d.note) + '</p>' +
-        '<a class="btn btn-ghost opt-btn" href="' + href + '" target="_blank" rel="noopener">Consultar no WhatsApp</a></div></article>';
-    }).join("");
   }
 
   /* ---------- #regras: cards numerados com ícone ---------- */

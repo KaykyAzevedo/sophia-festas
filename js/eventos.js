@@ -32,7 +32,7 @@
     ["Dia de futebol com os amigos", "amigos", "futebol", "Sistema de som e freezer para acompanhar o jogo com a turma.", "area-jogos", true],
     ["Confraternização", "amigos", "brinde", "Piscina, churrasqueira e jogos de mesa para a turma toda.", "churrasqueira-cozinha", true],
     ["Festa comemorativa", "datas", "festa", "Área para decoração, sistema de som e churrasqueira à disposição.", "salao-decoracao", true],
-    ["Noite de cinema", "amigos", "cinema", "Telão opcional junto à piscina e sistema de som para uma sessão ao ar livre.", null, false],
+    ["Noite de cinema", "amigos", "cinema", "Sistema de som e a área externa para uma noite de filmes com a turma.", null, false],
     ["Noivado", "familia", "noivado", "Área para decoração e mesas para receber os convidados do seu jeito.", null, false],
     ["Festa de empresa", "empresa", "empresa", "Churrasqueira, mesas e piscina para um dia diferente com a equipe.", null, false],
     ["Evento escolar", "empresa", "escola", "Área externa, mesas e som para o seu evento.", null, false],

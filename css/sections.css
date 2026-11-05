@@ -1,5 +1,5 @@
 /* =========================================================
-   Seções do index: A casa, Incluso, Opcionais, Regras, Galeria, Orçamento, CTA final, Rodapé
+   Seções do index: A casa, Incluso, Regras, Galeria, Orçamento, CTA final, Rodapé
    Identidade preto/azul/prata. Só transform/opacity nas animações. Carregado após css/hero.css.
    ========================================================= */
 
@@ -8,7 +8,7 @@
 .reveal.in .st, .st.in { opacity: 1; transform: none; }
 .eyebrow.st, .section-title.st { transition-delay: calc(var(--i, 0) * 90ms); }
 
-.ic-svg, .inc-ic svg, .opt-ic svg, .rule-ic svg, .es-ic svg, .fi-ic svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ic-svg, .inc-ic svg, .rule-ic svg, .es-ic svg, .fi-ic svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- A casa (editorial) ---------- */
 #essencia .es-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
@@ -48,25 +48,6 @@
 .inc-mosaic img { transition: transform 1.2s var(--e); }
 .inc-mosaic figure:hover img { transform: scale(1.05); }
 .inc-mosaic figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem 1rem .8rem; text-align: left; font-family: var(--font-display); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; background: linear-gradient(transparent, rgba(3,4,9,.88)); }
-
-/* ---------- Opcionais ---------- */
-.opt-grid { display: grid; grid-template-columns: 1.35fr 1fr; grid-auto-rows: minmax(210px, auto); gap: 1.1rem; max-width: 1020px; margin: 3rem auto 0; text-align: left; }
-.opt-card2 { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.6rem; border-radius: 22px; background: linear-gradient(180deg, rgba(47,123,255,.1), rgba(12,20,44,.6)); box-shadow: 0 0 0 1px rgba(185,214,255,.2) inset; transition: opacity .8s var(--e), transform .5s var(--e), box-shadow .4s; }
-.opt-card2.big { grid-row: span 2; min-height: 440px; }
-.reveal.in .opt-card2:hover { transform: translateY(-5px); box-shadow: 0 0 0 1px rgba(106,168,255,.55) inset, 0 26px 50px -26px var(--blue-glow); transition-delay: 0s; }
-.opt-bg { position: absolute; inset: 0; z-index: 0; }
-.opt-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(1px) brightness(.6) saturate(1.1); transform: scale(1.06); transition: transform 1.2s var(--e); }
-.opt-card2:hover .opt-bg img { transform: scale(1.12); }
-.opt-card2.has-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(7,11,23,.25), rgba(3,4,9,.9)); pointer-events: none; }
-.opt-card2:not(.big).has-photo::after { background: linear-gradient(180deg, rgba(7,11,23,.55), rgba(3,4,9,.92)); }
-.opt-badge { position: absolute; z-index: 3; top: 1.2rem; right: 1.2rem; padding: .35rem .9rem; border-radius: 999px; font-family: var(--font-display); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #1648ad, #2f7bff); box-shadow: 0 0 0 1px rgba(185,214,255,.45) inset; }
-.opt-ic { position: absolute; z-index: 3; top: 1.2rem; left: 1.4rem; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--blue-ice); background: rgba(3,4,9,.45); box-shadow: 0 0 0 1px rgba(106,168,255,.5) inset; backdrop-filter: blur(4px); }
-.opt-ic svg { width: 25px; height: 25px; }
-.opt-body { position: relative; z-index: 3; padding-top: 4rem; }
-.opt-body h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.8rem; line-height: 1.15; color: #fff; text-shadow: 0 1px 12px rgba(3,4,9,.85); }
-.opt-card2.big .opt-body h3 { font-size: 2.3rem; }
-.opt-body p { color: #d4e0f2; font-size: .92rem; margin: .35rem 0 1.1rem; text-shadow: 0 1px 8px rgba(3,4,9,.9); }
-.opt-btn { padding: .75rem 1.4rem; font-size: .7rem; }
 
 /* ---------- Regras ---------- */
 .rules-grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; max-width: 960px; margin: 3rem auto 0; text-align: left; }
@@ -153,8 +134,6 @@
   #essencia .es-grid { grid-template-columns: minmax(0, 1fr); }
   .es-photo { max-width: 440px; margin: 0 auto; width: 100%; }
   .inc-grid { grid-template-columns: repeat(2, 1fr); }
-  .opt-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
-  .opt-card2.big { grid-row: auto; min-height: 340px; }
   .rules-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
   .gallery .g.s-wide { grid-column: span 2; }
@@ -167,7 +146,6 @@
   .inc-mosaic .mo-a { grid-column: span 2; grid-row: auto; }
   .form { padding: 1.5rem; }
   .es-stats b { font-size: 2.3rem; }
-  .opt-body h3, .opt-card2.big .opt-body h3 { font-size: 1.6rem; }
 }
 @media (max-width: 480px) {
   .inc-grid { grid-template-columns: minmax(0, 1fr); }
@@ -233,7 +211,9 @@ a.es-stat:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(106,16
 
 
 /* ---------- Orçamento: coluna de contato e formulário ---------- */
-.contact-grid { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.contact-grid { align-items: stretch; }
+@media (min-width: 961px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+@media (max-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
 .contact-info { display: flex; flex-direction: column; gap: 1rem; padding: 0; background: none; backdrop-filter: none; }
 .ci-map { position: relative; flex: 1 1 220px; min-height: 220px; margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px rgba(201,209,220,.22), 0 30px 60px -30px rgba(0,0,0,.8); }
 .ci-map picture { position: absolute; inset: 0; display: block; }

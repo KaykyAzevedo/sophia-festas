@@ -99,6 +99,7 @@
       "2028-12-31",
     ],
 
+    // Só a agenda da equipe ainda lê esta lista; o site público não exibe opcionais.
     OPTIONALS: [
       { id: "telao", label: "Telão", price: null },
       { id: "rede-futevolei", label: "Rede de futevôlei", price: null },
@@ -142,7 +143,7 @@
       return { rate: S.BASE_PRICE, tier };
     },
 
-    // opcionais não entram no total (valor sob consulta)
+    // opcionais (usados só pela agenda da equipe) não entram no total
     quote({ date, extraHours, optionals } = {}) {
       const { rate } = S.dayRate(date); // data inválida cai em weekday (dayRate)
       const h = Math.max(0, Math.floor(Number(extraHours) || 0));

@@ -23,7 +23,6 @@
       "O aluguel dá direito ao uso da casa por " + S.HOURS_INCLUDED + " horas.",
       "Hora adicional: " + pct(S.EXTRA_HOUR_PCT) + " do valor da diária, mediante disponibilidade.",
       "Taxa de limpeza: " + brl(S.CLEANING_FEE) + ", cobrada à parte.",
-      "Opcionais (" + S.OPTIONALS.map((o) => o.label.toLowerCase()).join(", ") + "): valor sob consulta.",
     ]) +
     "<h3>5. Regras de uso</h3>" + li(S.RULES) +
     "<h3>6. Responsabilidade por danos</h3>" +

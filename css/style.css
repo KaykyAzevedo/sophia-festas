@@ -272,12 +272,8 @@ section { padding: clamp(5rem, 10vw, 8rem) clamp(1rem, 5vw, 3rem); position: rel
 .terms li::before, .check-grid li::before, .rules li::before { content: "✦"; color: var(--blue-soft); font-size: .75rem; margin-top: .3rem; flex: none; }
 .terms strong { color: #fff; font-weight: 500; }
 
-/* incluso, opcionais, eventos, regras */
+/* incluso, eventos, regras */
 .check-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem 2rem; margin: 3rem auto 0; text-align: left; max-width: 980px; }
-.optionals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
-.opt-card { padding: 1.8rem 1rem; }
-.opt-card h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; }
-.opt-card p { color: var(--blue-ice); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2.5rem; }
 .chips li { padding: .55rem 1.2rem; border-radius: 999px; font-size: .88rem; color: var(--blue-ice); box-shadow: 0 0 0 1px rgba(106,168,255,.35) inset; background: rgba(47,123,255,.06); }
 .rules { list-style: none; max-width: 720px; margin: 2.5rem auto 0; padding: 2rem; display: grid; gap: .9rem; text-align: left; }
@@ -409,7 +405,7 @@ footer .foot-quote { font-family: var(--font-serif); font-style: italic; font-si
 
 /* ---------- responsivo ---------- */
 @media (max-width: 960px) {
-  .rates, .optionals { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .rates { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
   .rate.featured { transform: none; }
   .check-grid { grid-template-columns: repeat(2, 1fr); }
   .symbol-grid { grid-template-columns: 1fr; }
