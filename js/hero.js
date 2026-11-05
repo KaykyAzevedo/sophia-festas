@@ -23,8 +23,6 @@
     AREA_LAZER_M2: () => S.AREA_LAZER_M2,
     HOURS: () => S.HOURS_INCLUDED,
     INCLUDED: () => (S.INCLUDED || []).length,
-    EXTRA_PCT: () => Math.round((S.EXTRA_HOUR_PCT || 0) * 100),
-    CLEANING: () => S.CLEANING_FEE,
   };
   // destaques que só aparecem quando o valor existe no config (ex.: área de lazer em m²)
   $$("[data-needs]").forEach((el) => { if (Number(S[el.dataset.needs]) > 0) el.hidden = false; });

@@ -360,12 +360,6 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(.8) sepia
 .check-line { display: flex; align-items: center; gap: .6rem; font-size: .9rem; cursor: pointer; }
 .check-line input { width: 18px; height: 18px; accent-color: var(--blue); flex: none; }
 .check-line a { color: var(--blue-soft); text-decoration: underline; }
-.estimate { padding: 1.2rem 1.3rem; border-radius: 14px; background: rgba(47,123,255,.08); border: 1px solid var(--line); font-size: .9rem; }
-.estimate h4 { font-family: var(--font-display); font-weight: 500; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--blue-soft); margin-bottom: .5rem; }
-.estimate dl { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; }
-.estimate dd { text-align: right; }
-.estimate .total { color: #fff; font-weight: 500; border-top: 1px solid var(--line); padding-top: .5rem; margin-top: .3rem; }
-.estimate small { display: block; margin-top: .6rem; color: var(--muted); font-size: .75rem; }
 .after-send, .inline-link { color: var(--muted); font-size: .9rem; }
 .after-send a, .inline-link { color: var(--blue-soft); text-decoration: underline; }
 .form-error { color: #ff9aa8; font-size: .85rem; }

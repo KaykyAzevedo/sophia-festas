@@ -3,10 +3,8 @@
   const S = window.SOPHIA;
   const $ = (id) => document.getElementById(id);
   const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  const plain = (t) => t.split(String.fromCharCode(160)).join(" "); // texto do WhatsApp sem espaço não separável
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const TBD = (what) => '<span class="tbc">A DEFINIR' + (what ? " (" + esc(what) + ")" : "") + "</span>";
-  const pct = (v) => Math.round(v * 100) + "%";
   const li = (arr) => "<ul>" + arr.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
 
   /* ---------- termo ---------- */
@@ -21,8 +19,7 @@
     "<h3>4. Valores</h3>" + li([
       "Diária a partir de " + brl(S.BASE_PRICE) + ".",
       "O aluguel dá direito ao uso da casa por " + S.HOURS_INCLUDED + " horas.",
-      "Hora adicional: " + pct(S.EXTRA_HOUR_PCT) + " do valor da diária, mediante disponibilidade.",
-      "Taxa de limpeza: " + brl(S.CLEANING_FEE) + ", cobrada à parte.",
+      "Demais valores e condições: combinados pelo WhatsApp.",
     ]) +
     "<h3>5. Regras de uso</h3>" + li(S.RULES) +
     "<h3>6. Responsabilidade por danos</h3>" +
@@ -106,19 +103,18 @@
     const stamp = now.toLocaleDateString("pt-BR") + " às " + now.toLocaleTimeString("pt-BR");
     const type = $("s-type").value;
     const cod = code([name, cpf.replace(/\D/g, ""), phone.replace(/\D/g, ""), date, type, now.toISOString()]);
-    const rate = S.dayRate(date).rate;
 
     $("receipt-data").innerHTML = [
       ["Locatário(a)", name], ["CPF", cpf], ["Telefone", phone],
       ["Data do evento", fmtDate(date)], ["Tipo de evento", type],
-      ["Diária (" + S.HOURS_INCLUDED + "h)", brl(rate)], ["Assinado em", stamp],
+      ["Assinado em", stamp],
     ].map((r) => "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>").join("");
     $("receipt-code").textContent = "Código de referência: " + cod;
     const msg = [
       "*Aceite do termo de locação — Sophia Festas*",
       "Nome: " + name, "CPF: " + cpf, "Telefone: " + phone,
       "Data do evento: " + fmtDate(date), "Tipo de evento: " + type,
-      "Diária: " + plain(brl(rate)), "Assinado em: " + stamp,
+      "Assinado em: " + stamp,
       "*Código de referência: " + cod + "*",
     ].join("\n");
     $("btn-wa").href = "https://wa.me/" + S.WHATSAPP + "?text=" + encodeURIComponent(msg);

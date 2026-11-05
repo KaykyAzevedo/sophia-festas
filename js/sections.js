@@ -9,7 +9,6 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const waLink = (text) => "https://wa.me/" + S.WHATSAPP + "?text=" + encodeURIComponent(text);
-  const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const I = (d) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
 
   /* ---------- #incluso: 14 itens em cards por categoria ---------- */
@@ -63,22 +62,4 @@
     footWa.href = waLink("Olá! Gostaria de informações sobre o aluguel da casa.");
   }
   const cta = $("final-wa"); if (cta) cta.href = waLink("Olá! Vim pelo site da Sophia Festas e gostaria de reservar a casa.");
-
-  // chamado pelo renderEstimate do index: anima o valor total quando ele muda
-  let lastTotal = null, rafT = 0;
-  window.animateEstimate = function (box) {
-    const dd = box && box.querySelector("dd.total[data-total]"); if (!dd) { lastTotal = null; return; }
-    const to = Number(dd.dataset.total);
-    const from = lastTotal == null ? to : lastTotal;
-    lastTotal = to;
-    if (reduce || from === to) { dd.textContent = brl(to); return; }
-    cancelAnimationFrame(rafT);
-    const t0 = performance.now(), dur = 600;
-    const step = (t) => {
-      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      dd.textContent = brl(from + (to - from) * e);
-      if (p < 1) rafT = requestAnimationFrame(step);
-    };
-    rafT = requestAnimationFrame(step);
-  };
 })();

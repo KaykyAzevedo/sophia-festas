@@ -98,9 +98,6 @@
 .fi input, .fi select { padding-left: 2.8rem; }
 .fi:focus-within .fi-ic { color: #fff; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue-ice); box-shadow: 0 0 0 3px rgba(47,123,255,.25), 0 0 22px -6px var(--blue-glow); }
-.estimate { padding: 1.5rem 1.6rem; border-radius: 18px; background: linear-gradient(135deg, rgba(22,72,173,.35), rgba(12,20,44,.7)); border: 0; box-shadow: 0 0 0 1px rgba(106,168,255,.4) inset, 0 20px 44px -28px var(--blue-glow); }
-.estimate .total { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
-.estimate dd.total { color: #fff; }
 .btn-send { width: 100%; justify-content: center; padding: 1.2rem 2rem; font-size: .88rem; }
 .btn-send svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; flex: none; }
 .btn-lg { padding: 1.15rem 2.2rem; font-size: .84rem; }
@@ -241,12 +238,9 @@ a.es-stat:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(106,16
 .form { gap: 1.1rem 1rem; }
 .form-head h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.8rem; color: #fff; line-height: 1.1; }
 .form-head p { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
-.field-note { align-self: end; padding: .85rem 1rem; border-radius: 12px; font-size: .8rem; line-height: 1.45; color: var(--muted); background: rgba(47,123,255,.07); box-shadow: 0 0 0 1px rgba(106,168,255,.22) inset; }
-.field-note b { color: var(--blue-ice); font-weight: 500; }
 .field input, .field select { min-height: 48px; }
 .field input[aria-invalid="true"], .check-rules input[aria-invalid="true"] { border-color: #ff9aa8; box-shadow: 0 0 0 3px rgba(255,154,168,.18); outline: 2px solid #ff9aa8; outline-offset: 2px; }
 .form-error { padding: .8rem 1rem; border-radius: 12px; background: rgba(255,154,168,.08); box-shadow: 0 0 0 1px rgba(255,154,168,.35) inset; }
-.est-busy { color: #ff9aa8; font-size: .92rem; }
 .check-line { min-height: 44px; }
 .check-line input { width: 22px; height: 22px; }
 .check-line a, .after-send a { display: inline-block; padding: .65rem .15rem; margin: -.65rem -.15rem; }
@@ -258,5 +252,4 @@ a.es-stat:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(106,16
   .ci-card .ci-btn, .ci-go { grid-column: 1 / -1; justify-content: center; text-align: center; }
   .ci-go { display: none; }
   .ci-wa .ci-tx b { font-size: 1.45rem; }
-  .field-note { align-self: stretch; }
 }
