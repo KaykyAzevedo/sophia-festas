@@ -12,3 +12,11 @@ Protótipo visual (somente front end) do site de **locação de casa por diária
 Diária: a partir de R$ 950 (8 h incluídas; hora extra 10%; limpeza R$ 150). Não há cashback (programa descontinuado em 2026-10-27).
 
 Abra `index.html` no navegador — não precisa de build nem servidor. Veja `PROJECT_STATE.md` para decisões e pendências.
+
+## Links publicados
+
+- Vercel (principal): https://sophia-festas.vercel.app
+- GitHub Pages: https://kaykyazevedo.github.io/sophia-festas/
+- Agenda da equipe: https://sophia-festas.vercel.app/agenda.html
+
+O deploy é automático a cada push na `main`.
