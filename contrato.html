@@ -33,14 +33,20 @@
     .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
     .back { display: inline-block; margin-bottom: 1rem; color: var(--blue-soft); font-size: .85rem; }
     .print-brand { display: none; }
-    .ck-tools { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: .8rem 0; }
+    .ck-tools { margin: .6rem 0; }
     .ck-count { font-size: .8rem; color: var(--muted); }
-    .ck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
-    .ck-group { border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: .6rem .9rem .8rem; }
-    .ck-group legend { font-family: var(--font-display); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-soft); padding: 0 .4rem; }
-    .ck-item { display: flex; align-items: center; gap: .55rem; padding: .3rem 0; cursor: pointer; font-size: .95rem; }
-    .ck-item input { width: 1.1rem; height: 1.1rem; accent-color: #4f7cff; flex: none; }
-    .ck-item b { color: var(--blue-soft); font-size: .72rem; letter-spacing: .1em; }
+    .ck-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .ck-card { display: flex; flex-direction: column; gap: .8rem; padding: 1.1rem 1.2rem; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+    .ck-card:hover { border-color: rgba(140,170,255,.5); }
+    .ck-card.on { border-color: #4f7cff; background: rgba(79,124,255,.1); }
+    .ck-head { display: flex; align-items: center; gap: .7rem; }
+    .ck-head input { width: 1.3rem; height: 1.3rem; accent-color: #4f7cff; flex: none; }
+    .ck-title { font-family: var(--font-serif); font-size: 1.25rem; color: #fff; flex: 1; }
+    .ck-n { font-size: .72rem; color: var(--muted); }
+    .ck-tags { display: flex; flex-wrap: wrap; gap: .35rem; flex: 1; align-content: flex-start; }
+    .ck-tags i { font-style: normal; font-size: .78rem; padding: .2rem .6rem; border-radius: 999px; background: rgba(255,255,255,.07); color: var(--text); }
+    .ck-say { font-size: .78rem; color: var(--blue-soft); }
+    .ck-card.on .ck-say::before { content: "✓ "; }
     .nav-back { font-family: var(--font-display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--silver); }
 
     @media (max-width: 520px) { .receipt dl { grid-template-columns: 1fr; } .receipt dt { margin-top: .5rem; } }
@@ -58,10 +64,9 @@
       .print-brand .sf-star { filter: none !important; }
       .print-brand .sf-star polygon { fill: #8a94a6 !important; stroke: #4a5568 !important; }
       .print-brand svg { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .ck-tools button { display: none !important; }
-      .ck-group { border: 1px solid #999; break-inside: avoid; }
-      .ck-group legend, .ck-item, .ck-item b, .ck-count { color: #000 !important; }
-      .ck-item input { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .ck-card { border: 1px solid #999; break-inside: avoid; background: #fff !important; }
+      .ck-title, .ck-n, .ck-say, .ck-count, .ck-tags i { color: #000 !important; background: none !important; }
+      .ck-head input { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .tbc { color: #000; border-bottom: 1px dashed #000; }
       .receipt h2, .term h3 { break-after: avoid; }
       .term li, .receipt dl { break-inside: avoid; }

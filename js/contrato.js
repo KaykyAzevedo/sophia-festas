@@ -16,9 +16,10 @@
   ];
   const TOTAL_ITEMS = CHECKLIST.reduce((n, c) => n + c.items.length, 0);
   const checklistHTML = CHECKLIST.map((c, gi) =>
-    '<fieldset class="ck-group"><legend>' + esc(c.g) + "</legend>" +
-    c.items.map((t, i) => '<label class="ck-item"><input type="checkbox" class="ck" id="ck-' + gi + "-" + i + '"> <span>' + esc(t) + ' <b>OK</b></span></label>').join("") +
-    "</fieldset>").join("");
+    '<label class="ck-card" for="ck-' + gi + '">' +
+    '<span class="ck-head"><input type="checkbox" class="ck" id="ck-' + gi + '"><span class="ck-title">' + esc(c.g) + '</span><span class="ck-n">' + c.items.length + " itens</span></span>" +
+    '<span class="ck-tags">' + c.items.map((t) => "<i>" + esc(t) + "</i>").join("") + "</span>" +
+    '<span class="ck-say">Confirmo que tudo está presente e funcionando (OK)</span></label>').join("");
 
   const HOUSE_RULES = [
     "Não arrancar as mudas.",
@@ -52,8 +53,8 @@
     ]) +
     "<h3>5. Checklist de conferência da casa</h3>" +
     "<p>Antes da festa, o locatário confere a casa junto com a locadora e declara que <strong>todos os itens abaixo estão presentes e em perfeito funcionamento</strong>. " +
-    "Marque cada item para confirmar. Só é possível assinar com todos os itens marcados.</p>" +
-    '<div class="ck-tools"><button type="button" class="btn btn-ghost" id="ck-all">Marcar todos os itens</button><span class="ck-count" id="ck-count" aria-live="polite"></span></div>' +
+    "Marque cada grupo para confirmar todos os itens dele. Só é possível assinar com os 4 grupos marcados.</p>" +
+    '<div class="ck-tools"><span class="ck-count" id="ck-count" aria-live="polite"></span></div>' +
     '<div class="ck-grid">' + checklistHTML + "</div>" +
     "<h3>6. Responsabilidade por danos</h3>" +
     "<p>Com a casa conferida e em ordem, <strong>qualquer dano causado pelo locatário ou por qualquer pessoa presente na festa será de responsabilidade financeira do locatário</strong>, " +
@@ -70,10 +71,10 @@
   const cks = Array.from(document.querySelectorAll(".ck"));
   const updCount = () => {
     const n = cks.filter((c) => c.checked).length;
-    $("ck-count").textContent = n + " de " + TOTAL_ITEMS + " itens conferidos";
+    $("ck-count").textContent = n + " de " + CHECKLIST.length + " grupos conferidos";
+    cks.forEach((c) => c.closest(".ck-card").classList.toggle("on", c.checked));
   };
   cks.forEach((c) => c.addEventListener("change", updCount));
-  $("ck-all").addEventListener("click", () => { cks.forEach((c) => (c.checked = true)); updCount(); });
   updCount();
 
   /* ---------- formulário ---------- */
@@ -135,7 +136,7 @@
     else if (date < today) errs["s-date"] = "A data não pode ser anterior a hoje.";
     else if (date > S.HOLIDAYS_MAX) errs["s-date"] = "Para datas após " + fmtDate(S.HOLIDAYS_MAX) + ", fale com a locadora.";
     if (!$("s-time").value) errs["s-time"] = "Informe o horário de início.";
-    if (cks.some((c) => !c.checked)) errs["s-checklist"] = "Confira e marque todos os itens do checklist (seção 5).";
+    if (cks.some((c) => !c.checked)) errs["s-checklist"] = "Marque os 4 grupos do checklist (seção 5).";
     if (!$("s-accept").checked) errs["s-accept"] = "É preciso aceitar o termo.";
     if (!$("s-sign").value.trim()) errs["s-sign"] = "Digite seu nome completo como assinatura.";
     else if (norm($("s-sign").value) !== norm(name)) errs["s-sign"] = "A assinatura deve ser igual ao nome completo.";
