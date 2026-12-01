@@ -7,29 +7,74 @@
   const TBD = (what) => '<span class="tbc">A DEFINIR' + (what ? " (" + esc(what) + ")" : "") + "</span>";
   const li = (arr) => "<ul>" + arr.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
 
+  /* ---------- checklist de vistoria ---------- */
+  const CHECKLIST = [
+    { g: "Área externa", items: ["Garagem", "Gramado", "Portão", "Plantas", "Piscina", "Ducha", "Telão", "Iluminação", "Câmeras", "Camarim", "Lâmpadas", "Ventiladores", "Cadeiras", "Churrasqueira"] },
+    { g: "Banheiros", items: ["Papel higiênico", "Saco de lixo", "Iluminação"] },
+    { g: "Cozinha", items: ["Geladeira", "Cervejeira", "Fogão", "Tomadas"] },
+    { g: "Parte de cima", items: ["Salão de jogos", "Som", "Controle da TV"] },
+  ];
+  const TOTAL_ITEMS = CHECKLIST.reduce((n, c) => n + c.items.length, 0);
+  const checklistHTML = CHECKLIST.map((c, gi) =>
+    '<fieldset class="ck-group"><legend>' + esc(c.g) + "</legend>" +
+    c.items.map((t, i) => '<label class="ck-item"><input type="checkbox" class="ck" id="ck-' + gi + "-" + i + '"> <span>' + esc(t) + ' <b>OK</b></span></label>').join("") +
+    "</fieldset>").join("");
+
+  const HOUSE_RULES = [
+    "Não arrancar as mudas.",
+    "Não jogar cigarro nas plantas.",
+    "Não subir no gramado.",
+    "É proibido entrar com carro na casa; respeitar o limite do estacionamento.",
+    "Não alugamos como sublocação.",
+    "Não rabiscar as paredes.",
+    "Não entrar com comida na piscina.",
+    "Não entrar com vidro na piscina.",
+    "Não entrar na casa de bomba.",
+    "O portão da garagem não abre; não tentar abri-lo.",
+  ];
+
   /* ---------- termo ---------- */
   $("term").innerHTML =
     "<h3>1. Partes</h3>" +
     "<p><strong>Locadora:</strong> Sophia Festas — razão social, CNPJ/CPF e endereço: " + TBD("dados da locadora") + ".<br>" +
     "<strong>Locatário(a):</strong> a pessoa que assina este termo na seção abaixo, identificada por nome completo, CPF e telefone.</p>" +
-    "<h3>2. Objeto</h3>" +
-    "<p>Aluguel de uma casa de lazer localizada em " + esc(S.ADDRESS) + ", para uso pelo locatário por " + S.HOURS_INCLUDED + " horas, exclusivamente como espaço. " +
-    "A locação é somente do espaço e dos itens inclusos listados abaixo.</p>" +
+    "<h3>2. Objeto, data e horário</h3>" +
+    "<p>Aluguel de uma casa de lazer localizada em " + esc(S.ADDRESS) + ", exclusivamente como espaço, pelo período de <strong>" + S.HOURS_INCLUDED + " horas de festa</strong>, " +
+    "na data, no dia da semana e no horário de início informados na seção de assinatura.</p>" +
+    "<p>Caso o horário seja ultrapassado, o locatário deve entrar em contato com o anfitrião, e será cobrada uma taxa extra.</p>" +
     "<h3>3. Itens inclusos</h3><p>Fazem parte do aluguel:</p>" + li(S.INCLUDED) +
-    "<h3>4. Valores</h3>" + li([
-      "Diária a partir de " + brl(S.BASE_PRICE) + ".",
-      "O aluguel dá direito ao uso da casa por " + S.HOURS_INCLUDED + " horas.",
+    "<h3>4. Valores e pagamento</h3>" + li([
+      "Diária a partir de " + brl(S.BASE_PRICE) + ", com direito a " + S.HOURS_INCLUDED + " horas de uso.",
+      "Para confirmar a data de locação, é exigido sinal de 20% do valor do evento, pago antecipadamente.",
+      "O restante do aluguel deve ser quitado até 5 dias antes do evento. Se não for quitado, a locação é cancelada e os 20% do sinal não são devolvidos.",
+      "Forma de pagamento: carnê.",
       "Demais valores e condições: combinados pelo WhatsApp.",
     ]) +
-    "<h3>5. Regras de uso</h3>" + li(S.RULES) +
+    "<h3>5. Checklist de conferência da casa</h3>" +
+    "<p>Antes da festa, o locatário confere a casa junto com a locadora e declara que <strong>todos os itens abaixo estão presentes e em perfeito funcionamento</strong>. " +
+    "Marque cada item para confirmar. Só é possível assinar com todos os itens marcados.</p>" +
+    '<div class="ck-tools"><button type="button" class="btn btn-ghost" id="ck-all">Marcar todos os itens</button><span class="ck-count" id="ck-count" aria-live="polite"></span></div>' +
+    '<div class="ck-grid">' + checklistHTML + "</div>" +
     "<h3>6. Responsabilidade por danos</h3>" +
-    "<p>" + TBD("regras de responsabilidade por danos, a informar pela locadora") + ".</p>" +
-    "<h3>7. Assinatura, pagamento e confirmação</h3>" +
-    "<p>Este termo deve ser assinado antes do pagamento. A disponibilidade da data é confirmada pelo WhatsApp. " +
-    "Forma de pagamento: " + TBD("forma de pagamento") + ". Sinal: " + TBD("sinal") + ". Condições de confirmação da reserva: " + TBD("condições de confirmação") + ".</p>" +
-    "<h3>8. Cancelamento e remarcação</h3><p>Política de cancelamento, remarcação e devolução de valores: " + TBD("política de cancelamento") + ".</p>" +
-    "<h3>9. Aceite eletrônico</h3><p>O locatário declara ter lido e concordado com este termo ao marcar o aceite e digitar o próprio nome completo como assinatura. " +
+    "<p>Com a casa conferida e em ordem, <strong>qualquer dano causado pelo locatário ou por qualquer pessoa presente na festa será de responsabilidade financeira do locatário</strong>, " +
+    "que deverá arcar com o custo do conserto ou da reposição do que for quebrado, danificado ou perdido.</p>" +
+    "<h3>7. Regras da casa</h3>" + li(HOUSE_RULES) +
+    "<h3>8. Limitações de responsabilidade</h3>" + li([
+      "A Sophia Festas não se responsabiliza por interrupções no fornecimento de energia elétrica ou de água, por serem eventos alheios ao seu controle.",
+      "A Sophia Festas não é responsável pela segurança de crianças, menores de idade ou de quaisquer pessoas presentes. Atenção redobrada com crianças perto da piscina: a vigilância é dever do locatário e dos responsáveis.",
+    ]) +
+    "<h3>9. Cancelamento</h3><p>O sinal de 20% não é devolvido em caso de cancelamento ou de falta de quitação no prazo. Demais condições de remarcação: " + TBD("política de remarcação") + ".</p>" +
+    "<h3>10. Aceite eletrônico</h3><p>O locatário declara ter lido e concordado com este termo, ter conferido todos os itens do checklist e ter ciência de que responde pelos danos causados, ao marcar o aceite e digitar o próprio nome completo como assinatura. " +
     "Trata-se de aceite eletrônico simples. Foro: " + TBD("foro") + ".</p>";
+
+  const cks = Array.from(document.querySelectorAll(".ck"));
+  const updCount = () => {
+    const n = cks.filter((c) => c.checked).length;
+    $("ck-count").textContent = n + " de " + TOTAL_ITEMS + " itens conferidos";
+  };
+  cks.forEach((c) => c.addEventListener("change", updCount));
+  $("ck-all").addEventListener("click", () => { cks.forEach((c) => (c.checked = true)); updCount(); });
+  updCount();
 
   /* ---------- formulário ---------- */
   $("s-type").innerHTML = S.EVENT_TYPES.map((t) => "<option>" + esc(t) + "</option>").join("");
@@ -89,31 +134,37 @@
     if (!date) errs["s-date"] = "Escolha a data do evento.";
     else if (date < today) errs["s-date"] = "A data não pode ser anterior a hoje.";
     else if (date > S.HOLIDAYS_MAX) errs["s-date"] = "Para datas após " + fmtDate(S.HOLIDAYS_MAX) + ", fale com a locadora.";
+    if (!$("s-time").value) errs["s-time"] = "Informe o horário de início.";
+    if (cks.some((c) => !c.checked)) errs["s-checklist"] = "Confira e marque todos os itens do checklist (seção 5).";
     if (!$("s-accept").checked) errs["s-accept"] = "É preciso aceitar o termo.";
     if (!$("s-sign").value.trim()) errs["s-sign"] = "Digite seu nome completo como assinatura.";
     else if (norm($("s-sign").value) !== norm(name)) errs["s-sign"] = "A assinatura deve ser igual ao nome completo.";
-    ["s-name", "s-cpf", "s-phone", "s-date", "s-accept", "s-sign"].forEach((id) => setErr(id, errs[id]));
+    ["s-name", "s-cpf", "s-phone", "s-date", "s-time", "s-checklist", "s-accept", "s-sign"].forEach((id) => setErr(id, errs[id]));
     if (Object.keys(errs).length) {
       const f = document.querySelector(".bad input, .bad select");
       if (f) f.focus();
+      else if (errs["s-checklist"]) $("term").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
     const now = new Date();
     const stamp = now.toLocaleDateString("pt-BR") + " às " + now.toLocaleTimeString("pt-BR");
     const type = $("s-type").value;
-    const cod = code([name, cpf.replace(/\D/g, ""), phone.replace(/\D/g, ""), date, type, now.toISOString()]);
+    const time = $("s-time").value;
+    const dow = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"][new Date(date + "T12:00:00").getDay()];
+    const cod = code([name, cpf.replace(/\D/g, ""), phone.replace(/\D/g, ""), date, time, type, now.toISOString()]);
 
     $("receipt-data").innerHTML = [
       ["Locatário(a)", name], ["CPF", cpf], ["Telefone", phone],
-      ["Data do evento", fmtDate(date)], ["Tipo de evento", type],
+      ["Data do evento", fmtDate(date) + " (" + dow + ")"], ["Horário", time + " (" + S.HOURS_INCLUDED + " horas de festa)"], ["Tipo de evento", type],
+      ["Checklist", TOTAL_ITEMS + " de " + TOTAL_ITEMS + " itens conferidos e OK"],
       ["Assinado em", stamp],
     ].map((r) => "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>").join("");
     $("receipt-code").textContent = "Código de referência: " + cod;
     const msg = [
       "*Aceite do termo de locação — Sophia Festas*",
       "Nome: " + name, "CPF: " + cpf, "Telefone: " + phone,
-      "Data do evento: " + fmtDate(date), "Tipo de evento: " + type,
+      "Data do evento: " + fmtDate(date) + " (" + dow + ")", "Horário: " + time, "Checklist: todos os " + TOTAL_ITEMS + " itens conferidos", "Tipo de evento: " + type,
       "Assinado em: " + stamp,
       "*Código de referência: " + cod + "*",
     ].join("\n");
