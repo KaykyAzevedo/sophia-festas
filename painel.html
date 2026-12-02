@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Sophia Festas</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="painel">
+  <div class="sky"></div>
+  <canvas id="stars"></canvas>
+
+  <!-- LOGIN (modo banco). No modo demonstração o painel abre direto. -->
+  <div class="p-login-wrap" id="p-login" hidden>
+    <div class="p-login-card metal-frame">
+      <div data-logo="big"></div>
+      <h1>PAINEL DA CASA</h1>
+      <form id="p-login-form" class="p-form">
+        <div class="field"><label for="p-l-email">E-mail</label><input id="p-l-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="p-l-pass">Senha</label><input id="p-l-pass" type="password" autocomplete="current-password" required></div>
+        <div class="p-warn" id="p-l-err" role="alert" hidden></div>
+        <button class="p-btn primary lg" type="submit" id="p-l-submit">Entrar</button>
+        <button type="button" class="p-link" id="p-l-forgot">Esqueci minha senha</button>
+      </form>
+      <form id="p-reset-form" class="p-form" hidden>
+        <input type="email" autocomplete="username" tabindex="-1" aria-hidden="true" style="display:none">
+        <p class="p-hint">Defina uma nova senha (mínimo 8 caracteres).</p>
+        <div class="field"><label for="p-r-pass">Nova senha</label><input id="p-r-pass" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="field"><label for="p-r-pass2">Repita a nova senha</label><input id="p-r-pass2" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="p-warn" id="p-r-err" role="alert" hidden></div>
+        <button class="p-btn primary lg" type="submit" id="p-r-submit">Salvar nova senha</button>
+      </form>
+      <p class="p-hint" id="p-l-msg" role="status" hidden></p>
+      <p class="p-hint">Área da equipe — acesso restrito</p>
+      <a class="p-back" href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <!-- PAINEL -->
+  <div class="p-app" id="p-app" hidden>
+    <header class="p-top">
+      <button type="button" class="p-burger" id="p-burger" aria-label="Abrir menu" aria-controls="p-side" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h2 class="p-top-title" id="p-titulo">Painel</h2>
+      <span class="p-busy" id="p-busy" aria-live="polite"></span>
+    </header>
+
+    <aside class="p-side" id="p-side" aria-label="Menu do painel">
+      <div class="p-side-logo" data-logo="mark"></div>
+      <nav class="p-nav" id="p-nav" aria-label="Módulos"></nav>
+      <div class="p-side-foot">
+        <div class="p-user">
+          <div class="p-avatar" id="p-avatar">E</div>
+          <div class="p-user-txt"><b id="p-user-nome">Equipe</b><small id="p-user-papel"></small></div>
+        </div>
+        <div class="p-side-links">
+          <a href="index.html">Ver site</a>
+          <button type="button" id="p-logout">Sair</button>
+        </div>
+      </div>
+    </aside>
+    <div class="p-scrim" id="p-scrim"></div>
+
+    <div class="p-demo" id="p-demo" hidden>
+      <span><b>Modo demonstração</b> · dados fictícios, nada vai para o banco.</span>
+      <label>Ver como
+        <select id="p-demo-papel" aria-label="Papel de demonstração">
+          <option value="dona">dona</option>
+          <option value="gerente">gerente</option>
+          <option value="operacional">operacional</option>
+        </select>
+      </label>
+      <button type="button" class="p-link" id="p-demo-reset">Restaurar dados</button>
+    </div>
+
+    <main class="p-main" id="p-main" tabindex="-1"></main>
+  </div>
+
+  <div id="p-modal-root"></div>
+
+  <script src="js/brand.js"></script>
+  <script src="js/magic.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/painel/modulos.js"></script>
+  <script src="js/painel/demo.js"></script>
+  <script src="js/painel/core.js"></script>
+</body>
+</html>

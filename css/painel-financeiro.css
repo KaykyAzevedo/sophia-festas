@@ -1,0 +1,10 @@
+/* Painel — financeiro (complementa css/painel-gestao.css) */
+.fin-grupo { gap: .6rem; }
+.fin-prog-txt { font-size: .8rem; color: var(--muted, #9aa6bb); white-space: nowrap; }
+.fin-prog-txt b { color: var(--text, #e6ebf3); font-weight: 500; }
+.fin-prog { height: 6px; border-radius: 99px; background: rgba(185, 214, 255, .1); overflow: hidden; }
+.fin-prog i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f7bff, #8fe0b0); }
+.fin-dir { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+.fin-prev { background: rgba(3, 4, 9, .45); }
+.fin-prev .sfx-linha { font-size: .86rem; padding: .15rem 0; }
+.fin-nota { margin: 0; font-size: .72rem; }

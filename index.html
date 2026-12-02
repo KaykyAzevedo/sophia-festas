@@ -237,7 +237,8 @@
           <div class="field"><label for="q-type">Tipo de evento</label><div class="fi"><span class="fi-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><select id="q-type"></select></div></div>
           <div class="field full"><label for="q-msg">Mensagem</label><textarea id="q-msg" placeholder="Conte um pouco sobre o seu evento..."></textarea></div>
 
-          <label class="full check-line check-rules"><input type="checkbox" id="q-rules" required> <span>Li e aceito as <a href="#regras">regras da casa</a> e o <a href="contrato.html" target="_blank" rel="noopener">termo de locação</a>.</span></label>
+          <label class="full check-line check-rules"><input type="checkbox" id="q-rules" required> <span>Li e aceito as <a href="#regras">regras da casa</a> e o <a href="contrato.html" target="_blank" rel="noopener">termo de locação</a>, e concordo que a Sophia Festas guarde meu nome e telefone para responder a este pedido.</span></label>
+          <div class="hp-field" aria-hidden="true"><label for="q-website">Não preencha este campo</label><input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <p class="full form-error" id="q-error" role="alert" hidden></p>
           <div class="full"><button class="btn btn-primary btn-send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg> Enviar pelo WhatsApp</button></div>
           <p class="full after-send" id="q-after" hidden>Pedido enviado! Já pode <a id="q-sign" href="contrato.html" target="_blank" rel="noopener">assinar o termo de locação</a>.</p>
@@ -293,6 +294,7 @@
   <script src="js/config.js"></script>
   <script src="js/disponibilidade.js"></script>
   <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
   <script src="js/brand.js"></script>
   <script src="js/magic.js"></script>
   <script src="js/hero.js"></script>
@@ -369,6 +371,19 @@
         if ($("q-msg").value.trim()) lines.push("", "Mensagem: " + $("q-msg").value.trim());
         lines.push("", "Li e aceito as regras da casa.");
         window.open(waLink(lines.join("\n")), "_blank", "noopener");
+        const DB = window.SophiaDB;
+        if (DB && DB.enabled && DB.leads) {
+          // grava o lead em segundo plano; o WhatsApp já abriu e não depende disto
+          DB.leads.criar({
+            nome: $("q-name").value.trim(), telefone: $("q-phone").value.trim(), dataEvento: d.date, tipoEvento: $("q-type").value,
+            mensagem: $("q-msg").value.trim(), origem: "site", consentimento: true, website: $("q-website").value,
+          }).then(
+            () => {},
+            (er) => showToast(er && er.code === "rate"
+              ? "O WhatsApp já abriu com o seu pedido. Só não conseguimos registrá-lo agora (muitos pedidos seguidos); basta enviar a mensagem por lá."
+              : "O WhatsApp já abriu com o seu pedido. Não deu para registrá-lo no sistema agora; basta enviar a mensagem por lá.")
+          );
+        }
         $("q-sign").href = "contrato.html?" + new URLSearchParams({ date: d.date, type: $("q-type").value }).toString();
         $("q-after").hidden = false;
         showToast(avail.state.failed ? "Abrindo o WhatsApp. Não deu para checar a agenda agora; confirmaremos a data com você." : "Abrindo o WhatsApp com o seu pedido!");

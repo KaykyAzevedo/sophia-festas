@@ -1,0 +1,20 @@
+/* Painel — vistoria (complementa css/painel-gestao.css) */
+.vis-minis { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.vis-mini { display: inline-flex; align-items: center; gap: .4rem; }
+.vis-mini small { color: var(--silver-dim, #8a94a6); font-size: .7rem; }
+.vis-grupo { display: grid; gap: .5rem; }
+.vis-item.problema { border-color: rgba(255, 107, 129, .5); }
+.vis-item.ok { border-color: rgba(143, 224, 176, .25); }
+.vis-ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.vis-op { min-height: 48px; border-radius: 12px; border: 1px solid var(--line, rgba(185, 214, 255, .14)); background: rgba(255, 255, 255, .03); color: var(--silver, #c9d1dc); cursor: pointer; font-size: .9rem; }
+.vis-op.ok.on { background: rgba(143, 224, 176, .18); border-color: #8fe0b0; color: #c6f3d8; }
+.vis-op.bad.on { background: rgba(255, 107, 129, .18); border-color: #ff6b81; color: #ffc0c9; }
+.vis-op.na.on { background: rgba(201, 209, 220, .14); border-color: var(--silver, #c9d1dc); color: #fff; }
+.vis-op:focus-visible { outline: 2px solid var(--blue-soft, #6aa8ff); outline-offset: 2px; }
+.vis-prob { display: grid; gap: .8rem; padding-top: .3rem; }
+.vis-comp { display: grid; gap: .8rem; }
+.vis-comp small { display: block; margin-bottom: .2rem; color: var(--silver-dim, #8a94a6); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; }
+@media (min-width: 600px) { .vis-comp { grid-template-columns: 1fr 1fr; } }
+.fin-prog { height: 6px; border-radius: 99px; background: rgba(185, 214, 255, .1); overflow: hidden; }
+.fin-prog i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f7bff, #8fe0b0); }
+.fin-dir { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }

@@ -4,7 +4,7 @@
 Locação de UMA casa por diária (somente o espaço, sem serviço de festa). Não há mais salões nem pacotes.
 
 ## Arquitetura
-Protótipo estático (somente front end) para apresentar a ideia ao cliente. Sem back end; os dados da agenda ficam no localStorage do navegador (`sophia.bookings.v2`).
+Site estático + painel de gestão (`painel.html`) com back end Supabase (migrações 0001-0011 em `supabase/migrations/`, Edge Functions em `supabase/functions/`, contrato de API em `supabase/API.md`, plano em `ROADMAP.md`). Enquanto `js/supabase-config.js` estiver vazio, o painel roda em modo demonstração com dados fictícios. Falta: criar o projeto Supabase, aplicar as migrações, publicar as funções e preencher url+anon (ver `supabase/README.md`). `assinar.html?t=TOKEN` é a página pública de assinatura do contrato.
 
 ## Stack
 HTML + CSS + JavaScript puro. Fontes Google (Great Vibes, Cinzel, Cormorant Garamond, Montserrat). Sem build.
@@ -46,7 +46,7 @@ Nenhum bug confirmado. As entregas (landing, correções e contrato.html) foram 
 - Cláusulas de danos, pagamento/sinal, confirmação, cancelamento e dados da locadora estão como A DEFINIR no termo (não inventar até o cliente informar).
 
 ## Regras do projeto
-Não adicionar back end até aprovação da ideia. Fotos reais em img/ (WebP + JPEG de fallback; originais fora do repo). Não acrescentar itens inclusos ou ao termo por causa do que aparece nas fotos.
+Back end aprovado em 2026-12-01 (Supabase). Nunca colocar service_role no site. Fotos reais em img/ (WebP + JPEG de fallback; originais fora do repo). Não acrescentar itens inclusos ou ao termo por causa do que aparece nas fotos.
 
 ## Pendências
 - WhatsApp real definido: 5521998172874. Endereço: Estrada do Mendanha, 6271. Pendentes: preço dos opcionais, back end com contas de admin, fotos reais e contrato de regras (Bruna)

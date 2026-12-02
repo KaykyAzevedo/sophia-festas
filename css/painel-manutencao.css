@@ -1,0 +1,4 @@
+/* Painel — manutenção (complementa css/painel-gestao.css) */
+.man-badges { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; align-items: center; }
+.sfx-item.man-urgente { border-color: rgba(255, 107, 129, .55); }
+.sfx-item.man-alta { border-color: rgba(255, 211, 122, .4); }

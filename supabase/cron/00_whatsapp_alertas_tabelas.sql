@@ -1,0 +1,4 @@
+-- =====================================================================
+-- MOVIDO: este conteúdo agora é supabase/migrations/0009_whatsapp_alertas.sql.
+-- Rode a migração 0009 (depois da 0008) e, em seguida, 10_agendamento.sql.
+-- =====================================================================

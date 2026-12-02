@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Assinar termo de locação — Sophia Festas</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assinar.css">
+</head>
+<body>
+  <div class="sky"></div>
+  <canvas id="stars"></canvas>
+  <div id="flutter"></div>
+
+  <nav class="nav scrolled">
+    <a href="index.html" class="nav-logo" data-logo="mark" aria-label="Sophia Festas, início"></a>
+    <a class="nav-back" href="index.html">Ir para o site</a>
+  </nav>
+
+  <main class="doc" id="doc">
+    <div class="print-brand" data-logo="mark" role="img" aria-label="Sophia Festas"></div>
+
+    <p class="demo-banner" id="demo-banner" hidden><b>Modo demonstração.</b> Nenhum back end configurado: os dados abaixo são fictícios e nada é enviado.</p>
+
+    <!-- carregando -->
+    <section class="state" id="st-loading" aria-live="polite"><div class="spinner" aria-hidden="true"></div><p>Abrindo o seu termo…</p></section>
+
+    <!-- link inválido, expirado, cancelado, erro -->
+    <section class="state metal-frame" id="st-problem" hidden role="alert">
+      <h1 class="section-title" id="pb-title"></h1>
+      <p class="lead" id="pb-text" style="max-width:none"></p>
+      <div class="actions">
+        <a class="btn btn-primary" id="pb-wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <button class="btn btn-ghost" id="pb-retry" type="button" hidden>Tentar de novo</button>
+      </div>
+    </section>
+
+    <!-- já assinado -->
+    <section class="state metal-frame" id="st-signed" hidden>
+      <p class="eyebrow">Termo já assinado</p>
+      <h1 class="section-title">Este termo <em>já foi assinado</em></h1>
+      <dl class="rc-data" id="sg-data"></dl>
+      <p class="code" id="sg-code"></p>
+      <p class="notice">Não é preciso assinar de novo. Em caso de dúvida, fale com a Sophia Festas.</p>
+      <div class="actions"><a class="btn btn-ghost" id="sg-wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+    </section>
+
+    <!-- contrato -->
+    <div id="st-contract" hidden>
+      <p class="eyebrow" id="ct-eyebrow">Aluguel por 8 horas · checklist e responsabilidade</p>
+      <h1 class="section-title">Termo de <em>Locação</em></h1>
+      <p class="lead" id="ct-hello" style="margin:0;max-width:none"></p>
+
+      <dl class="resv metal-frame" id="ct-resv" aria-label="Dados da sua reserva"></dl>
+
+      <article class="term metal-frame" id="term"></article>
+
+      <section class="ck-sec" aria-labelledby="ck-h">
+        <h2 id="ck-h">Conferência da casa</h2>
+        <p class="notice" style="margin:0 0 .8rem">Confirme cada grupo: todos os itens estão presentes e funcionando. Só é possível assinar com todos marcados.</p>
+        <div class="ck-tools"><span class="ck-count" id="ck-count" aria-live="polite"></span></div>
+        <div class="ck-grid" id="ck-grid"></div>
+        <span class="err" data-for="checklist" role="alert"></span>
+      </section>
+
+      <section class="sign" id="sign-section">
+        <h2>Aceite e assinatura</h2>
+        <form class="form metal-frame" id="sign-form" novalidate>
+          <div class="field full"><label for="s-name">Nome completo</label><input id="s-name" autocomplete="name" required><span class="err" data-for="s-name" role="alert"></span></div>
+          <div class="field"><label for="s-cpf">CPF</label><input id="s-cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required><span class="err" data-for="s-cpf" role="alert"></span></div>
+          <div class="field"><label for="s-phone">Telefone</label><input id="s-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required><span class="err" data-for="s-phone" role="alert"></span></div>
+
+          <label class="full check-line"><input type="checkbox" id="s-accept"> <span>Li e aceito o termo de locação. Confirmo que a casa está em perfeito estado e que respondo financeiramente por qualquer dano causado por mim ou pelos convidados.</span></label>
+          <span class="full err" data-for="s-accept" role="alert"></span>
+          <label class="full check-line"><input type="checkbox" id="s-lgpd"> <span>Autorizo a Sophia Festas a tratar meu nome, CPF, telefone, IP e assinatura apenas para registrar este contrato e cumprir obrigações legais (LGPD).</span></label>
+          <span class="full err" data-for="s-lgpd" role="alert"></span>
+
+          <div class="field full">
+            <label for="pad">Assinatura (desenhe com o dedo ou o mouse)</label>
+            <div class="pad-wrap" id="pad-wrap">
+              <canvas id="pad" width="800" height="260" aria-label="Área para desenhar a assinatura" role="img"></canvas>
+              <span class="pad-hint" id="pad-hint">Assine aqui</span>
+            </div>
+            <div class="pad-tools"><button class="btn btn-ghost btn-sm" type="button" id="pad-clear">Limpar assinatura</button></div>
+            <span class="err" data-for="pad" role="alert"></span>
+          </div>
+
+          <p class="full form-error" id="s-error" role="alert" hidden></p>
+          <div class="full"><button class="btn btn-primary" type="submit" id="s-submit">Assinar termo</button></div>
+        </form>
+        <p class="notice">Aceite eletrônico simples: registra a sua concordância, o seu IP, o aparelho e o horário do servidor, sem certificado digital.</p>
+      </section>
+    </div>
+
+    <!-- comprovante -->
+    <section class="receipt metal-frame" id="receipt" hidden aria-live="polite">
+      <p class="eyebrow">Comprovante de aceite</p>
+      <h2>Termo assinado <span aria-hidden="true">✦</span></h2>
+      <dl class="rc-data" id="receipt-data"></dl>
+      <p class="code" id="receipt-code"></p>
+      <p class="notice">Guarde este código. A Sophia Festas mantém uma cópia do termo assinado.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="btn-print">Imprimir / salvar em PDF</button>
+        <a class="btn btn-ghost" id="btn-wa" href="#" target="_blank" rel="noopener">Avisar pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div data-logo="mark"></div>
+    <p>© 2026 Sophia Festas</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/magic.js"></script>
+  <script src="js/assinar.js"></script>
+</body>
+</html>

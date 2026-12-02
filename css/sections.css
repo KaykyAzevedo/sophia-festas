@@ -253,3 +253,6 @@ a.es-stat:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(106,16
   .ci-go { display: none; }
   .ci-wa .ci-tx b { font-size: 1.45rem; }
 }
+
+/* armadilha anti-robô do formulário de orçamento: fora da tela, invisível para pessoas */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
