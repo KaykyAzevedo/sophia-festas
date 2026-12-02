@@ -3,7 +3,7 @@
 Protótipo visual (somente front end) do site de **locação de casa por diária** Sophia Festas — só o espaço, sem serviço de festa.
 
 - `index.html` — landing page (diárias, o que está incluso, opcionais, regras, orçamento com estimativa e envio por WhatsApp)
-- `agenda.html` — área da equipe para a agenda da casa (login de demonstração; dados salvos só no navegador, chave `sophia.bookings.v2`)
+- `painel.html` — painel da equipe (agenda, leads, clientes, financeiro, contratos, vistoria, manutenção), com login Supabase; `agenda.html` só redireciona para `painel.html#agenda`. Sem `js/supabase-config.js` preenchido o painel mostra "Back end não configurado" (veja `supabase/README.md`)
 - `contrato.html` — termo de locação com aceite eletrônico simples (CPF, assinatura digitada, comprovante com código, impressão/PDF e WhatsApp)
 - `img/` — fotos reais da casa em WebP (800 e 1448 px) com JPEG de fallback; galeria com lightbox, hero e seções. Originais guardados fora do repositório
 - `js/brand.js` — logo oficial redesenhada em SVG (Sophia Festas) e borboleta

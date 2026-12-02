@@ -1,6 +1,6 @@
 /* =========================================================
    Painel da casa — núcleo (shell).
-   - login via SophiaDB (modo banco) ou modo DEMONSTRAÇÃO com dados fictícios (js/painel/demo.js)
+   - login via SophiaDB; sem SOPHIA_SUPABASE preenchido mostra a tela "Back end não configurado"
    - menu lateral por papel (dona | gerente | operacional) e roteamento por hash (#agenda, #leads?id=...)
    - contrato para os módulos:
 
@@ -14,8 +14,7 @@
        });                                 // pode devolver uma função de limpeza (chamada ao sair da tela)
 
      ctx (o mesmo objeto em todas as telas):
-       ctx.db        window.SophiaDB (modo banco) ou o banco de demonstração; mesma API (ver supabase/API.md)
-       ctx.demo      true no modo demonstração
+       ctx.db        window.SophiaDB; API (ver supabase/API.md)
        ctx.papel     'dona' | 'gerente' | 'operacional'      ctx.gestao  true p/ dona e gerente      ctx.dona  true só p/ dona
        ctx.pode(...papeis)      ctx.usuario {id, email, nome}      ctx.params  parâmetros do hash (?id=...)
        ctx.navegar(id, params)  ctx.toast(texto)               ctx.tentar(fn, msgOk) -> {ok, valor, erro}  (mostra "sincronizando", erro amigável)
@@ -167,7 +166,7 @@
   }
   function erro(e) {
     const msg = (e && e.friendly) || "Algo deu errado. Tente de novo.";
-    if (e && e.code === "auth" && !ctx.demo) { toast("Sua sessão expirou. Entre novamente."); setTimeout(() => location.reload(), 1500); return; }
+    if (e && e.code === "auth") { toast("Sua sessão expirou. Entre novamente."); setTimeout(() => location.reload(), 1500); return; }
     toast(msg);
   }
   async function tentar(fn, okMsg) {
@@ -179,7 +178,7 @@
 
   /* ---------- contexto ---------- */
   const ctx = {
-    db: null, demo: false, papel: null, gestao: false, dona: false, usuario: { id: "", email: "", nome: "" }, params: {},
+    db: null, papel: null, gestao: false, dona: false, usuario: { id: "", email: "", nome: "" }, params: {},
     pode: (...p) => p.indexOf(ctx.papel) !== -1,
     navegar, toast, tentar, modal, confirmar, erro,
     esc, brl, dataBR, dataCurta, dataHora, mesAno, hoje, iso, digits, tel, cpf, relativo,
@@ -252,20 +251,10 @@
     montarMenu();
   }
 
-  /* ---------- modo demonstração ---------- */
-  function iniciarDemo() {
-    const d = window.SophiaDemo;
-    ctx.db = d; ctx.demo = true; definirPapel(d._papel());
-    ctx.usuario = { id: "demo-user", email: "demo@sophiafestas.exemplo", nome: "Demonstração" };
-    $("#p-demo").hidden = false;
-    const sel = $("#p-demo-papel"); sel.value = ctx.papel;
-    sel.addEventListener("change", () => { d._setPapel(sel.value); definirPapel(sel.value); atualizarPapel(); rota(true); });
-    $("#p-demo-reset").addEventListener("click", async () => { if (await confirmar("Restaurar os dados fictícios originais?", { ok: "Restaurar" })) { d._reset(); rota(true); toast("Dados de demonstração restaurados."); } });
-    $("#p-logout").addEventListener("click", () => { location.href = "index.html"; });
-    iniciarApp();
-  }
+  /* ---------- sem back end configurado ---------- */
+  function semConfig() { $("#p-login").hidden = true; $("#p-app").hidden = true; $("#p-config").hidden = false; }
 
-  /* ---------- modo banco: login real ---------- */
+  /* ---------- login ---------- */
   function iniciarBanco() {
     const DB = window.SophiaDB;
     ctx.db = DB;
@@ -338,7 +327,7 @@
       if (m.css) await carregar("css/painel-" + m.id + ".css", true);
       await carregar("js/painel/" + m.id + ".js");
     }
-    if (window.SophiaDB && window.SophiaDB.enabled) iniciarBanco(); else iniciarDemo();
+    if (window.SophiaDB && window.SophiaDB.enabled) iniciarBanco(); else semConfig();
   }
 
   window.PAINEL = { registrar, ctx, icones: ICONES, navegar, versao: 1 };

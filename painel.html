@@ -16,7 +16,17 @@
   <div class="sky"></div>
   <canvas id="stars"></canvas>
 
-  <!-- LOGIN (modo banco). No modo demonstração o painel abre direto. -->
+  <!-- BACK END NÃO CONFIGURADO (js/supabase-config.js vazio) -->
+  <div class="p-login-wrap" id="p-config" hidden>
+    <div class="p-login-card metal-frame">
+      <div data-logo="big"></div>
+      <h1>PAINEL DA CASA</h1>
+      <div class="p-warn" role="alert"><b>Back end não configurado.</b> Preencha <code>js/supabase-config.js</code> (veja <code>supabase/README.md</code>).</div>
+      <a class="p-back" href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
   <div class="p-login-wrap" id="p-login" hidden>
     <div class="p-login-card metal-frame">
       <div data-logo="big"></div>
@@ -68,18 +78,6 @@
     </aside>
     <div class="p-scrim" id="p-scrim"></div>
 
-    <div class="p-demo" id="p-demo" hidden>
-      <span><b>Modo demonstração</b> · dados fictícios, nada vai para o banco.</span>
-      <label>Ver como
-        <select id="p-demo-papel" aria-label="Papel de demonstração">
-          <option value="dona">dona</option>
-          <option value="gerente">gerente</option>
-          <option value="operacional">operacional</option>
-        </select>
-      </label>
-      <button type="button" class="p-link" id="p-demo-reset">Restaurar dados</button>
-    </div>
-
     <main class="p-main" id="p-main" tabindex="-1"></main>
   </div>
 
@@ -91,7 +89,6 @@
   <script src="js/supabase-config.js"></script>
   <script src="js/supabase-client.js"></script>
   <script src="js/painel/modulos.js"></script>
-  <script src="js/painel/demo.js"></script>
   <script src="js/painel/core.js"></script>
 </body>
 </html>

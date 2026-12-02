@@ -3,7 +3,7 @@
    Vistoria de entrada e de saída por reserva, com o mesmo checklist do contrato.
    Item com problema exige descrição e foto. Gestão vê a comparação entrada × saída
    e transforma danos em cobrança. O operacional nunca vê valores nem telefone.
-   Dados: ctx.db (SophiaDB ou demo) — ver supabase/API.md, seção Vistoria.
+   Dados: ctx.db (SophiaDB) — ver supabase/API.md, seção Vistoria.
    ========================================================= */
 (function () {
   const cs = document.currentScript;

@@ -14,10 +14,6 @@ body.sfx-trava { overflow: hidden; }
 .sfx-topo p { margin: .3rem 0 0; color: var(--muted, #9aa6bb); font-size: .86rem; }
 .sfx-corpo { display: grid; gap: 1rem; min-width: 0; }
 
-.sfx-demo { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding: .55rem .8rem; border-radius: 12px; font-size: .74rem; color: var(--blue-ice, #b9d6ff); background: rgba(47, 123, 255, .12); border: 1px dashed rgba(106, 168, 255, .45); }
-.sfx-demo strong { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .66rem; }
-.sfx-demo span { color: var(--muted, #9aa6bb); }
-.sfx-demo select { margin-left: auto; background: rgba(3, 4, 9, .7); border: 1px solid var(--line, rgba(185, 214, 255, .14)); border-radius: 8px; padding: .3rem .5rem; font-size: .76rem; }
 
 /* botões */
 .sfx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .6rem 1.1rem; border: 0; border-radius: 999px; cursor: pointer; font-size: .82rem; letter-spacing: .04em; color: var(--silver, #c9d1dc); background: rgba(255, 255, 255, .03); box-shadow: 0 0 0 1px rgba(201, 209, 220, .35) inset; transition: box-shadow .2s, transform .2s, opacity .2s; }

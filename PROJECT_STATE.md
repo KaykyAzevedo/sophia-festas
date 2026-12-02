@@ -11,16 +11,16 @@ HTML + CSS + JavaScript puro. Fontes Google (Great Vibes, Cinzel, Cormorant Gara
 
 ## Estrutura
 - `index.html` — landing: hero, a casa, diárias, incluso, opcionais, tipos de evento, regras, galeria (placeholders), orçamento com estimativa ao vivo, balão de WhatsApp
-- `agenda.html` — área da equipe (login demo → calendário, lista de reservas, CRUD) para a casa única; storage `sophia.bookings.v2`
+- `painel.html` — painel da equipe (login Supabase; módulos em js/painel/*.js); `agenda.html` apenas redireciona para `painel.html#agenda`
 - `contrato.html` + `js/contrato.js` — termo de locação gerado a partir de SOPHIA, com aceite eletrônico simples (sem back end): CPF validado, assinatura digitada igual ao nome, comprovante com código de aceite, impressão/PDF e envio por WhatsApp. Aceita `?date=YYYY-MM-DD&type=...` para pré-preencher.
 - `js/config.js` — FONTE ÚNICA (`window.SOPHIA`): WhatsApp, diárias, horas incluídas, hora extra, taxa de limpeza, feriados/datas comemorativas, opcionais, tipos de evento, itens inclusos, regras e as funções `isHoliday`, `dayRate`, `quote`. Landing e agenda dependem dele.
 - `img/` — 9 fotos reais do cliente, em 3 arquivos cada: `<nome>-800.webp` (miniaturas e figuras), `<nome>-1448.webp` (lightbox e hero) e `<nome>.jpg` (fallback 1448px, q80 progressivo). HTML usa `<picture>` (WebP + JPEG), lazy fora do hero; o lightbox abre o WebP de 1448. Originais sem recompressão em D:/SITE VENDER/referencias/fotos-originais/ (fora do repo). Caminhos relativos, sem barra inicial (site em subpasta no GitHub Pages). Total que uma visita carrega: hero ~227 KB; página inteira ~0,95 MB no desktop (era ~2,75 MB). Fotos: fachada (galeria), fachada com carros, recuo, piscina com telão (hero), área externa, salão com mesas, churrasqueira/cozinha, salão para decoração e área de jogos.
-- `css/style.css` — identidade visual compartilhada; `css/agenda.css` — painel
+- `css/style.css` — identidade visual compartilhada; `css/painel*.css` — painel de gestão
 - `js/brand.js` — logo OFICIAL redesenhada em SVG (referência do cliente fora do repositório, em D:/SITE VENDER/referencias/logo-original.jpeg): Sophia em Great Vibes, borboleta monarca azul de perfil, estrela de 8 pontas com 4 estrelinhas e FESTAS em Cinzel. Branca, para fundo escuro; classes `.sf-word/.sf-sub/.sf-star` permitem versão escura (usada na impressão do contrato). Mesma borboleta nas borboletinhas do magic.js.
 - `js/magic.js` — estrelas, borboletas, brilho do cursor, nav (aria/Esc), reveal, toast
 - `css/hero.css` + `js/hero.js` — hero cinematográfico: slideshow Ken Burns de 5 fotos reais, logo com reveal, selo "a partir de R$ 950", faixa de destaques, parallax, 9 borboletas em camadas (4 no celular), nav translúcida; balão do WhatsApp só aparece após rolar o hero
 - `css/sections.css` + `js/sections.js` + `js/eventos.js` — seções do index (A casa, Incluso, Opcionais, Regras, Galeria, Orçamento, CTA final, Rodapé) e bento de eventos com filtro e pré-seleção do tipo no formulário; botões sem efeito magnético (só hover discreto)
-- `js/agenda.js` — lógica da agenda
+- `js/painel/*.js` — módulos do painel (dashboard, agenda, leads, clientes, financeiro, contratos, vistoria, manutenção); `agenda.html` só redireciona para `painel.html#agenda`. Sem modo demonstração: sem Supabase configurado o painel mostra "Back end não configurado".
 
 ## Preços (em config.js)
 - Diária única: a partir de R$ 950,00 (sem faixas por dia da semana; total editável por reserva na agenda)

@@ -3,7 +3,7 @@
    Cobranças por reserva (sinal 20 %, saldo em data do evento − 5 dias, carnê),
    baixa com comprovante, taxas extras, despesas, fluxo de caixa e alertas de
    cancelamento (a decisão de cancelar é sempre humana).
-   Dados: window.SophiaDB (ver supabase/API.md) ou modo demonstração.
+   Dados: window.SophiaDB (ver supabase/API.md).
    ========================================================= */
 (function () {
   const cs = document.currentScript;

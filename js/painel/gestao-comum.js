@@ -2,8 +2,7 @@
    Painel — utilitários compartilhados dos módulos financeiro, contratos,
    vistoria e manutenção (window.SFX). Sem frameworks.
    - Monta elementos com segurança (textContent; nunca innerHTML com dado de usuário).
-   - Escolhe a fonte de dados: SophiaDB (Supabase) ou, se o Supabase não estiver
-     configurado, o modo demonstração (js/painel/gestao-demo.js, dados fictícios).
+   - Fonte de dados: SophiaDB (Supabase), entregue pelo painel em ctx.db.
    Os módulos carregam este arquivo sozinhos (ver o início de cada módulo).
    ========================================================= */
 (function () {
@@ -14,7 +13,6 @@
 
   const SFX = (window.SFX = {});
   let DB = window.SophiaDB || {};   // o painel (core.js) entrega o banco certo em ctx.db: ver SFX.pronto(ctx)
-  SFX.demo = false;
 
   /* ---------- carregamento de arquivos ---------- */
   const cssFeitos = {};
@@ -25,14 +23,6 @@
     l.rel = "stylesheet"; l.href = CSS_BASE + nome;
     document.head.appendChild(l);
   };
-  function carregarJS(arquivo) {
-    return new Promise((ok, falha) => {
-      const s = document.createElement("script");
-      s.src = BASE + arquivo; s.onload = ok;
-      s.onerror = () => falha(new Error("Não foi possível carregar " + arquivo));
-      document.head.appendChild(s);
-    });
-  }
   SFX.css("painel-gestao.css");
 
   /* ---------- DOM ---------- */
@@ -274,14 +264,11 @@
   };
 
   /* ---------- dados ---------- */
-  let demoCarregada = null;
-  // chame no início do render do módulo: SFX.pronto(ctx). ctx.db = SophiaDB real ou o banco de demonstração do painel.
-  // Em demonstração, estes módulos usam js/painel/gestao-demo.js (contratos, vistoria, despesas etc. que o demo do painel não cobre).
+  // chame no início do render do módulo: SFX.pronto(ctx). ctx.db = SophiaDB.
   SFX.pronto = (ctx) => {
     if (ctx && ctx.db) DB = ctx.db;
-    SFX.demo = !!(ctx && ctx.demo);
-    if (SFX.demo && !demoCarregada) demoCarregada = carregarJS("gestao-demo.js");
-    return (SFX.demo ? demoCarregada : Promise.resolve()).then(() => { SFX.api = SFX.demo ? window.SFXDemo : montarApiReal(); });
+    SFX.api = montarApiReal();
+    return Promise.resolve();
   };
 
   function montarApiReal() {

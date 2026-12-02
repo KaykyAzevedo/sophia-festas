@@ -3,7 +3,7 @@
    Lista por reserva com status (não enviado / enviado / assinado), gera e renova o
    link de assinatura, envia pelo WhatsApp e abre o PDF assinado (imutável).
    O token do contrato só aparece dentro do link de assinatura, nunca solto na tela.
-   Dados: ctx.db (SophiaDB ou demo) — ver supabase/API.md, seção Contratos.
+   Dados: ctx.db (SophiaDB) — ver supabase/API.md, seção Contratos.
    ========================================================= */
 (function () {
   const cs = document.currentScript;
@@ -90,7 +90,6 @@
               c.status === "nao_enviado" ? SFX.btn("Marcar como enviado", { onclick: (ev) => run(ev.currentTarget, () => C.marcarEnviado(c.id), "Marcado como enviado.") }) : null,
               SFX.btn("Gerar novo link", { onclick: async (ev) => { const btn = ev.currentTarget; if (await SFX.confirmar("Gerar novo link?", "O link atual deixa de funcionar. Use se o link foi para a pessoa errada ou expirou.", { sim: "Gerar novo link" })) run(btn, () => C.renovarLink(c.id), "Novo link gerado."); } }),
               SFX.btn("Cancelar contrato", { tipo: "danger", onclick: async (ev) => { const btn = ev.currentTarget; if (await SFX.confirmar("Cancelar este contrato?", "O link de assinatura deixa de funcionar. Depois você pode gerar um contrato novo para a reserva.", { sim: "Cancelar contrato", perigo: true, nao: "Voltar" })) run(btn, () => C.cancelar(c.id), "Contrato cancelado."); } }))));
-          if (SFX.demo && C.simularAssinatura) area.appendChild(h("div", { class: "sfx-painel" }, h("p", { class: "sfx-sub", text: "Somente na demonstração: faz o papel do cliente que assinou pelo link." }), SFX.btn("Simular assinatura do cliente", { mini: true, onclick: (ev) => run(ev.currentTarget, () => C.simularAssinatura(c.id), "Assinatura simulada.") })));
         }
         if (antigos.length) area.appendChild(h("p", { class: "sfx-sub", text: antigos.length + " contrato(s) cancelado(s) anteriormente nesta reserva." }));
       }

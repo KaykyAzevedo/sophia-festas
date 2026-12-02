@@ -1,11 +1,9 @@
 /* Página pública de assinatura (assinar.html?t=TOKEN).
    Fluxo: SophiaDB.contratos.porToken -> cliente marca os grupos do checklist, desenha a assinatura (canvas)
-   -> enviarAssinatura (PNG) -> assinar -> comprovante. Sem back end configurado, roda em modo demonstração
-   com dados fictícios (use ?t=demo, ?t=demo-expirado, ?t=demo-assinado, ?t=demo-invalido, ?t=demo-cancelado). */
+   -> enviarAssinatura (PNG) -> assinar -> comprovante. Sem back end configurado a página fica indisponível. */
 (function () {
   const S = window.SOPHIA || {};
   const DB = window.SophiaDB || { enabled: false };
-  const DEMO = !DB.enabled;
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,47 +35,8 @@
     show("st-problem");
   }
 
-  /* ---------- dados (real ou demonstração) ---------- */
-  const DEMO_TEXT = [
-    "## 1. Partes",
-    "Locadora: Sophia Festas. Locatário(a): a pessoa que assina este termo, identificada por nome completo, CPF e telefone.",
-    "## 2. Objeto, data e horário",
-    "Aluguel de uma casa de lazer, exclusivamente como espaço, pelo período de 8 horas de festa, na data e no horário informados na reserva.",
-    "Caso o horário seja ultrapassado, o locatário deve entrar em contato com o anfitrião, e será cobrada uma taxa extra.",
-    "## 3. Valores e pagamento",
-    "- Para confirmar a data de locação, é exigido sinal de 20% do valor do evento, pago antecipadamente.",
-    "- O restante do aluguel deve ser quitado até 5 dias antes do evento.",
-    "- Demais valores e condições: combinados pelo WhatsApp.",
-    "## 4. Responsabilidade por danos",
-    "Com a casa conferida e em ordem, qualquer dano causado pelo locatário ou por qualquer pessoa presente na festa será de responsabilidade financeira do locatário.",
-    "## 5. Regras da casa",
-    "- Não arrancar as mudas.",
-    "- Não entrar com vidro na piscina.",
-    "- Não rabiscar as paredes.",
-  ].join("\n");
-  function demoContract(t) {
-    const base = {
-      status: "enviado", expirado: false, assinado_em: null, codigo: null, versao: 1, nome_assinante: null,
-      texto: DEMO_TEXT,
-      checklist: [
-        { g: "Área externa", items: ["Garagem", "Gramado", "Portão", "Piscina", "Ducha", "Iluminação", "Churrasqueira"] },
-        { g: "Banheiros", items: ["Papel higiênico", "Saco de lixo", "Iluminação"] },
-        { g: "Cozinha", items: ["Geladeira", "Cervejeira", "Fogão", "Tomadas"] },
-        { g: "Parte de cima", items: ["Salão de jogos", "Som", "Controle da TV"] },
-      ],
-      reserva: { data: "2027-03-20", tipo_evento: "Aniversário", cliente: "Maria Exemplo", inicio: "14:00", fim: "22:00", convidados: 60 },
-    };
-    if (t === "demo-invalido") return null;
-    if (t === "demo-expirado") base.expirado = true;
-    if (t === "demo-cancelado") base.status = "cancelado";
-    if (t === "demo-assinado") Object.assign(base, { status: "assinado", assinado_em: new Date().toISOString(), codigo: "SF-DEMO-2027", nome_assinante: "Maria Exemplo da Silva" });
-    return base;
-  }
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function fetchContract() {
-    if (DEMO) { await sleep(400); return demoContract(token); }
-    return DB.contratos.porToken(token);
-  }
+  /* ---------- dados ---------- */
+  const fetchContract = () => DB.contratos.porToken(token);
 
   /* ---------- renderização do texto do contrato ---------- */
   function renderBody(texto) {
@@ -213,24 +172,18 @@
     btn.disabled = true; btn.textContent = "Enviando…";
     try {
       const checklist = {}; cks.forEach((c) => { checklist[c.dataset.g] = true; });
-      let result;
-      if (DEMO) {
-        await sleep(700);
-        result = { ok: true, assinado_em: new Date().toISOString(), codigo: "SF-DEMO-" + Math.random().toString(36).slice(2, 6).toUpperCase() };
-      } else {
-        const blob = await padBlob();
-        const path = await DB.contratos.enviarAssinatura(token, blob, "assinatura-" + Date.now());
-        result = await DB.contratos.assinar({ token, nome: name, cpf: cpf.replace(/\D/g, ""), telefone: phone, checklist, aceite: true, aceiteLgpd: true, assinaturaPath: path });
-      }
+      const blob = await padBlob();
+      const path = await DB.contratos.enviarAssinatura(token, blob, "assinatura-" + Date.now());
+      const result = await DB.contratos.assinar({ token, nome: name, cpf: cpf.replace(/\D/g, ""), telefone: phone, checklist, aceite: true, aceiteLgpd: true, assinaturaPath: path });
       showReceipt(result, name, cpf);
-      if (!DEMO) requestPdf();
+      requestPdf();
     } catch (er) {
       const msg = (er && er.friendly) || "Não foi possível enviar a assinatura. Confira a conexão e tente de novo.";
       const box = $("s-error");
       box.textContent = msg; box.hidden = false;
       box.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
       // link vencido/já assinado no meio do caminho: recarrega o estado real
-      if (!DEMO && /expir|assinad|inválid|invalid/i.test(msg)) setTimeout(load, 2500);
+      if (/expir|assinad|inválid|invalid/i.test(msg)) setTimeout(load, 2500);
     } finally {
       busy = false; btn.disabled = false; btn.textContent = label;
     }
@@ -299,8 +252,8 @@
 
   async function load() {
     show("st-loading");
-    $("demo-banner").hidden = !DEMO;
-    if (!token || (!DEMO && !/^[A-Za-z0-9_-]{16,}$/.test(token))) {
+    if (!DB.enabled) return problem("Link <em>indisponível</em>", "Link indisponível no momento. Tente de novo em instantes ou fale com a Sophia Festas pelo WhatsApp.");
+    if (!token || !/^[A-Za-z0-9_-]{16,}$/.test(token)) {
       return problem("Link <em>incompleto</em>", "Este endereço não tem o código do seu termo. Abra o link exatamente como foi enviado pela Sophia Festas, ou peça um novo pelo WhatsApp.");
     }
     let c;

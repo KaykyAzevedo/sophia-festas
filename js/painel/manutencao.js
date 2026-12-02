@@ -3,7 +3,7 @@
    Chamados (o que quebrou, prioridade, responsável, fotos), histórico e itens da casa.
    Operacional abre e acompanha até "em andamento"; encerrar com custo é da gestão
    (o custo pode virar despesa no Financeiro). Custos e valores nunca aparecem ao operacional.
-   Dados: ctx.db (SophiaDB ou demo) — ver supabase/API.md, seção Manutenção.
+   Dados: ctx.db (SophiaDB) — ver supabase/API.md, seção Manutenção.
    ========================================================= */
 (function () {
   const cs = document.currentScript;

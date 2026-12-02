@@ -85,15 +85,6 @@ body.painel { min-height: 100vh; }
 .p-side-links button { background: none; border: 0; color: var(--silver-dim); cursor: pointer; font-size: .78rem; }
 .p-side-links a:hover, .p-side-links button:hover { color: #fff; }
 
-.p-demo {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .55rem .9rem; font-size: .76rem; color: var(--blue-ice);
-  background: rgba(47,123,255,.12); border-bottom: 1px solid rgba(106,168,255,.35);
-}
-.p-demo b { font-weight: 500; }
-.p-demo label { display: inline-flex; align-items: center; gap: .4rem; margin-left: auto; }
-.p-demo select { background: var(--deep); border: 1px solid var(--line); border-radius: 8px; padding: .2rem .4rem; font-size: .76rem; }
-.p-demo .p-link { margin: 0; }
-
 .p-main { padding: 1rem .9rem 5rem; min-width: 0; max-width: 1280px; outline: none; }
 .p-view { animation: pIn .35s ease both; }
 @keyframes pIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
