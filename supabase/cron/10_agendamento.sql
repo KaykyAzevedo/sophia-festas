@@ -8,6 +8,7 @@
 --
 --        select vault.create_secret('https://SEU-PROJETO.supabase.co/functions/v1', 'sophia_functions_url');
 --        select vault.create_secret('O-MESMO-VALOR-DO-CRON_SECRET', 'sophia_cron_secret');
+--        select vault.create_secret('SUA-CHAVE-ANON-PUBLICA', 'sophia_anon_key');  -- o gateway das functions exige um JWT; a chave anon basta (o segredo do cron e quem autoriza)
 --
 --      (para trocar depois: select vault.update_secret(id, 'novo valor') from vault.secrets where name = '...';)
 --   O segredo NUNCA fica neste arquivo nem no Git.
@@ -33,15 +34,17 @@ as $$
 declare
   v_url text;
   v_segredo text;
+  v_anon text;
 begin
   select decrypted_secret into v_url from vault.decrypted_secrets where name = 'sophia_functions_url';
   select decrypted_secret into v_segredo from vault.decrypted_secrets where name = 'sophia_cron_secret';
-  if v_url is null or v_segredo is null then
-    raise exception 'Vault sem sophia_functions_url / sophia_cron_secret (veja o topo de cron/10_agendamento.sql).';
+  select decrypted_secret into v_anon from vault.decrypted_secrets where name = 'sophia_anon_key';
+  if v_url is null or v_segredo is null or v_anon is null then
+    raise exception 'Vault sem sophia_functions_url / sophia_cron_secret / sophia_anon_key (veja o topo de cron/10_agendamento.sql).';
   end if;
   return net.http_post(
     url := rtrim(v_url, '/') || '/' || p_nome,
-    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', v_segredo),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', v_segredo, 'Authorization', 'Bearer ' || v_anon),
     body := p_corpo,
     timeout_milliseconds := 55000
   );
