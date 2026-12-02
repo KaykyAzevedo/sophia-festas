@@ -7,4 +7,4 @@
    Vazio = sem back end (agenda em modo local; site usa js/disponibilidade.js).
    O site público e a agenda leem este mesmo objeto.
    ========================================================= */
-window.SOPHIA_SUPABASE = { url: '', anonKey: '' };
+window.SOPHIA_SUPABASE = { url: 'https://uupmqyscfvsmikbudnya.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV1cG1xeXNjZnZzbWlrYnVkbnlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEzMTU1NjEsImV4cCI6MjEwNjg5MTU2MX0.gg7FLJuA-arI9suzjodHIkMqAaRb1IutaqgBbaIlwCg' };
